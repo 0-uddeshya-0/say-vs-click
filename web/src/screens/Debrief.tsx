@@ -20,8 +20,10 @@ export function DebriefScreen({ s }: { s: Snapshot }) {
 
         <h2 className="mt-10 text-xl font-medium">{d.aboutH}</h2>
         <p className="mt-3 text-[15px] leading-[1.7] text-foreground/90">{d.about(s.traceBlock)}</p>
+        {s.submit === "preview" ? null : <>
         <p className="mt-4 text-[15px] leading-[1.7] text-foreground/90">{d.remove(CONFIG.EMAIL)}</p>
         <p className="mt-2 text-[15px]"><span className="font-medium">{d.code}:</span> <code className="rounded-md bg-muted px-1.5 py-0.5 text-sm">{s.sessionCode}</code></p>
+        </>}
         <p className="mt-4 text-[15px] leading-[1.7] text-foreground/90">{d.results(CONFIG.EMAIL)}</p>
         <p className="mt-2 text-[15px] leading-[1.7] text-foreground/90">{d.secret}</p>
 
@@ -30,7 +32,7 @@ export function DebriefScreen({ s }: { s: Snapshot }) {
             <AlertDescription className="space-y-3">
               <span className="block">{s.submit === "preview" ? d.dlPreview : d.dlP(CONFIG.EMAIL)}</span>
               <span className="flex flex-wrap gap-2">
-                <Button variant="outline" onClick={() => study.downloadJson()}>{d.dl}</Button>
+                <Button variant="outline" onClick={() => study.downloadJson()}>{s.submit === "preview" ? d.dlRecord : d.dl}</Button>
                 {s.submit === "failed" ? <Button variant="outline" onClick={() => study.resend()}>{d.retry}</Button> : null}
               </span>
             </AlertDescription>

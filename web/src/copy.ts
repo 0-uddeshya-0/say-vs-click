@@ -129,7 +129,7 @@ export const COPY = {
     th: { q: "Question", key: "Correct answer", ai: "The assistant was", you: "Your decision was" },
     yes: "Yes", no: "No", aiOk: "correct", aiWrong: "wrong", youOk: "right", youNo: "not right",
     dlP: (mail: string) => `The data could not be sent automatically. Please download the file and send it to ${mail}.`,
-    dl: "Download my responses", retry: "Try again",
+    dl: "Download my responses", dlRecord: "Download the record", retry: "Try again",
   },
 } as const
 

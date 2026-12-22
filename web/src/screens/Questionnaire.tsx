@@ -31,7 +31,7 @@ function Field({ name, value, missing }: { name: string; value: string | number 
           ))}
         </ToggleGroup>
       )}
-      {missing ? <p className="mt-2 text-[13px] text-destructive">{COPY.q.missOne}</p> : null}
+      {missing ? <p role="alert" className="mt-2 text-[13px] text-destructive">{COPY.q.missOne}</p> : null}
     </div>
   )
 }
@@ -45,7 +45,7 @@ export function QuestionnaireScreen({ q }: { q: Q }) {
       <div className="mt-8 space-y-8">
         {q.fields.map((name) => <Field key={name} name={name} value={q.answers[name]} missing={q.missing.includes(name)} />)}
       </div>
-      {q.missing.length ? <Alert variant="destructive" className="mt-8"><AlertDescription>{q.missing.length > 1 ? COPY.q.missMany : COPY.q.missOne}</AlertDescription></Alert> : null}
+      {q.missing.length > 1 ? <Alert variant="destructive" className="mt-8"><AlertDescription>{COPY.q.missMany}</AlertDescription></Alert> : null}
       <div className="mt-10 flex items-center gap-3">
         {idx > 0 ? <Button variant="ghost" size="lg" className="h-12 px-5 text-[15px]" onClick={() => study.prevPage()}>{COPY.q.back}</Button> : null}
         <Button size="lg" className="h-12 px-6 text-[15px]" onClick={() => study.nextPage()}>{last ? COPY.q.finish : COPY.q.next}</Button>
