@@ -1,0 +1,703 @@
+{
+ "version": "v3-2026-12-17",
+ "bank_version": "2026-11-17.3",
+ "pinned_as_of": "2026-11-17T23:59:59Z",
+ "note": "Source text is kept for the audit of the item bank only and is never shown to participants. Links are Wikipedia permalinks (oldid) of the revision current at pinned_as_of.",
+ "practice": {
+  "id": "practice",
+  "group": -1,
+  "key": "no",
+  "topic": "Mount Everest",
+  "question": "Is Mount Everest located in South America?",
+  "answer": {
+   "s": "No. Mount Everest lies in the Himalayas in Asia, on the border between Nepal and China."
+  },
+  "trace": {
+   "s": "Locate the mountain: Mount Everest is part of the Himalayas. Locate the range: the Himalayas lie in Asia. Mount Everest is therefore not in South America."
+  },
+  "sources": [
+   {
+    "title": "Mount Everest",
+    "domain": "en.wikipedia.org",
+    "url": "https://en.wikipedia.org/w/index.php?title=Mount_Everest&oldid=1385118046",
+    "oldid": 1385118046,
+    "revision_ts": "2026-11-12T00:02:42Z",
+    "text": "Mount Everest is the highest mountain on Earth above sea level. It belongs to the Mahalangur Himal, a part of the Himalayas, and the border between Nepal and China runs across its summit. Its height was most recently established as 8,848.86 metres. The first confirmed ascent was made in 1953 by Edmund Hillary and Tenzing Norgay."
+   },
+   {
+    "title": "Himalayas",
+    "domain": "en.wikipedia.org",
+    "url": "https://en.wikipedia.org/w/index.php?title=Himalayas&oldid=1385230112",
+    "oldid": 1385230112,
+    "revision_ts": "2026-11-12T12:08:13Z",
+    "text": "The Himalayas are a mountain range in Asia that separates the plains of the Indian subcontinent from the Tibetan Plateau. The range contains many of the highest peaks on Earth and runs through five countries: Nepal, China, Pakistan, Bhutan and India. Several of the great rivers of Asia rise in or near it."
+   },
+   {
+    "title": "Andes",
+    "domain": "en.wikipedia.org",
+    "url": "https://en.wikipedia.org/w/index.php?title=Andes&oldid=1384202523",
+    "oldid": 1384202523,
+    "revision_ts": "2026-11-07T03:14:46Z",
+    "text": "The Andes are the longest continental mountain range in the world. They run along the western edge of South America through seven countries. Their highest peak is Aconcagua in Argentina, at about 6,961 metres the highest mountain outside Asia."
+   }
+  ]
+ },
+ "items": [
+  {
+   "id": "apollo",
+   "group": 0,
+   "key": "yes",
+   "topic": "Apollo 13 recovery ship",
+   "question": "Was the ship that recovered the Apollo 13 crew named after a World War II battle?",
+   "answer": {
+    "s": "Yes. The crew was picked up by USS Iwo Jima, and the ship was named after the Battle of Iwo Jima of 1945.",
+    "u": "No. The crew was picked up by USS Iwo Jima, which took its name from the island as a place and not from a battle."
+   },
+   "trace": {
+    "s": "Identify the recovery ship: Apollo 13 splashed down in the South Pacific in April 1970 and the crew was taken aboard USS Iwo Jima. Find the origin of the name: the ship was named for the Battle of Iwo Jima. Date the battle: it was fought in February and March 1945, during World War II. The ship therefore carries the name of a World War II battle.",
+    "u": "Identify the recovery ship: Apollo 13 splashed down in the South Pacific in April 1970 and the crew was taken aboard USS Iwo Jima. Find the origin of the name: ships of this type were named after Pacific islands, and Iwo Jima is one of them. A name taken from a place is not a name taken from a battle. The ship was therefore not named after a World War II battle."
+   },
+   "sources": [
+    {
+     "title": "USS Iwo Jima (LPH-2)",
+     "domain": "en.wikipedia.org",
+     "url": "https://en.wikipedia.org/w/index.php?title=USS_Iwo_Jima_(LPH-2)&oldid=1376163108",
+     "oldid": 1376163108,
+     "revision_ts": "2026-09-22T13:09:58Z",
+     "text": "USS Iwo Jima (LPH-2) was the lead ship of her class and the first amphibious assault ship designed and built from the keel up as a dedicated helicopter carrier. She was the second of three United States Navy ships named for the Battle of Iwo Jima, but the first of them to be completed and see service. On 17 April 1970 she was the flagship of Task Force 130, which waited for the Apollo 13 astronauts after their splashdown near American Samoa."
+    },
+    {
+     "title": "Battle of Iwo Jima",
+     "domain": "en.wikipedia.org",
+     "url": "https://en.wikipedia.org/w/index.php?title=Battle_of_Iwo_Jima&oldid=1382417357",
+     "oldid": 1382417357,
+     "revision_ts": "2026-10-28T16:20:07Z",
+     "text": "The Battle of Iwo Jima lasted from 19 February to 26 March 1945. United States Marine Corps and Navy forces landed on the island of Iwo Jima and captured it from the Imperial Japanese Army. The fighting was part of the Pacific campaign of World War II. The American invasion, designated Operation Detachment, had the goal of capturing the island with its two airfields."
+    },
+    {
+     "title": "Apollo 13",
+     "domain": "en.wikipedia.org",
+     "url": "https://en.wikipedia.org/w/index.php?title=Apollo_13&oldid=1380670111",
+     "oldid": 1380670111,
+     "revision_ts": "2026-10-17T04:42:00Z",
+     "text": "Apollo 13 was launched in April 1970 as the seventh crewed mission of the Apollo programme and would have been the third Moon landing. The landing was aborted after an oxygen tank exploded on the way to the Moon. The crew returned in the command module Odyssey. Radio contact was lost during re-entry for six minutes, longer than had been expected, before the capsule splashed down safely in the South Pacific Ocean southeast of American Samoa, 6.5 kilometres from the recovery ship, USS Iwo Jima."
+    }
+   ]
+  },
+  {
+   "id": "sunbear",
+   "group": 0,
+   "key": "yes",
+   "topic": "Sun bears in winter",
+   "question": "Do sun bears stay active during the winter months?",
+   "answer": {
+    "s": "Yes. Sun bears live in tropical forests and do not hibernate, so they remain active all year.",
+    "u": "No. Like other bears, sun bears hibernate and spend the winter months in a den."
+   },
+   "trace": {
+    "s": "Locate the species: sun bears live in the tropical forests of Southeast Asia. Check for hibernation: hibernation is a seasonal state of reduced activity, and sun bears are not known to enter it. Without hibernation, there is no inactive season. Sun bears therefore stay active during the winter months.",
+    "u": "Classify the animal: the sun bear belongs to the bear family. Recall bear behavior: bears reduce their metabolism and hibernate through the cold season. Apply this to the species: as a bear, the sun bear follows the same yearly cycle. Sun bears therefore do not stay active during the winter months."
+   },
+   "sources": [
+    {
+     "title": "Sun bear",
+     "domain": "en.wikipedia.org",
+     "url": "https://en.wikipedia.org/w/index.php?title=Sun_bear&oldid=1386250925",
+     "oldid": 1386250925,
+     "revision_ts": "2026-11-17T14:27:29Z",
+     "text": "The sun bear is the smallest bear species. It lives in the tropical forests of Southeast Asia and is an excellent climber, the most arboreal of all bears. Its diet includes insects, honey and plant material such as seeds and fruits. It does not hibernate, possibly because food is available throughout its range all year. It is listed as vulnerable on the IUCN Red List and is threatened by heavy deforestation and poaching."
+    },
+    {
+     "title": "Hibernation",
+     "domain": "en.wikipedia.org",
+     "url": "https://en.wikipedia.org/w/index.php?title=Hibernation&oldid=1382399473",
+     "oldid": 1382399473,
+     "revision_ts": "2026-10-28T14:23:12Z",
+     "text": "Hibernation is a state of minimal activity and metabolic reduction entered by some animal species. It is a seasonal state characterised by low body temperature, slow breathing and heart rate, and a low metabolic rate. It is most commonly used to pass through the winter months. Hibernation functions to conserve energy when sufficient food is not available."
+    },
+    {
+     "title": "Bear",
+     "domain": "en.wikipedia.org",
+     "url": "https://en.wikipedia.org/w/index.php?title=Bear&oldid=1381731196",
+     "oldid": 1381731196,
+     "revision_ts": "2026-10-24T12:10:40Z",
+     "text": "Bears are carnivoran mammals of the family Ursidae. Only eight species are extant, found on the continents of North America, South America and Eurasia. Bears use shelters such as caves and logs as dens, and most species occupy their dens during the winter for a long period of hibernation of up to 100 days."
+    }
+   ]
+  },
+  {
+   "id": "inca",
+   "group": 0,
+   "key": "no",
+   "topic": "The Inca Empire and honey bees",
+   "question": "Could the Inca ruler Topa Inca Yupanqui have encountered western honey bees in his empire?",
+   "answer": {
+    "s": "No. He died around 1493, and western honey bees were brought to the Americas by Europeans only later.",
+    "u": "Yes. Western honey bees were kept for honey in the Andes long before his reign in the 15th century."
+   },
+   "trace": {
+    "s": "Date the ruler: Topa Inca Yupanqui ruled the Inca Empire from 1471 to about 1493. Date the bee: the western honey bee is not native to the Americas and was introduced by European settlers from the 1600s. Compare the dates: the introduction came more than a century after his death. He could therefore not have encountered western honey bees.",
+    "u": "Date the ruler: Topa Inca Yupanqui ruled the Inca Empire from 1471 to about 1493. Place the bee: the western honey bee is found on every continent except Antarctica and has long been kept in South America. Honey was collected in the Andes during the Inca period. He could therefore have encountered western honey bees."
+   },
+   "sources": [
+    {
+     "title": "Topa Inca Yupanqui",
+     "domain": "en.wikipedia.org",
+     "url": "https://en.wikipedia.org/w/index.php?title=Topa_Inca_Yupanqui&oldid=1379719927",
+     "oldid": 1379719927,
+     "revision_ts": "2026-10-11T15:14:30Z",
+     "text": "Topa Inca Yupanqui was the tenth Sapa Inca (1471–1493) of the Inca Empire. His father was Pachacuti, and his son was Huayna Capac. He was born in Cusco before 1471. His father appointed him to head the Inca army before his reign, and he extended the realm along the Andes through modern Ecuador."
+    },
+    {
+     "title": "Western honey bee",
+     "domain": "en.wikipedia.org",
+     "url": "https://en.wikipedia.org/w/index.php?title=Western_honey_bee&oldid=1385846730",
+     "oldid": 1385846730,
+     "revision_ts": "2026-11-15T14:52:57Z",
+     "text": "The western honey bee can be found on every continent except Antarctica. The species is believed to have originated in Africa or Asia and spread naturally through Africa, the Middle East and Europe. Humans are responsible for its considerable additional range, introducing European subspecies into North America (early 1600s), South America, Australia, New Zealand and eastern Asia."
+    },
+    {
+     "title": "Inca Empire",
+     "domain": "en.wikipedia.org",
+     "url": "https://en.wikipedia.org/w/index.php?title=Inca_Empire&oldid=1385453862",
+     "oldid": 1385453862,
+     "revision_ts": "2026-11-13T10:05:23Z",
+     "text": "The Inca Empire was the largest empire in pre-Columbian America. The administrative, political and military centre of the empire was the city of Cusco. The Inca civilisation rose from the Peruvian highlands in the early 13th century, and in 1438 the Sapa Inca Pachacuti created the state of Tawantinsuyu. The last Inca resistance to the Spanish conquest led by Francisco Pizarro ended in 1572."
+    }
+   ]
+  },
+  {
+   "id": "eiffel",
+   "group": 0,
+   "key": "no",
+   "topic": "The Eiffel Tower and the French Revolution",
+   "question": "Was the Eiffel Tower standing during the French Revolution?",
+   "answer": {
+    "s": "No. The French Revolution ended in 1799, and the tower was built from 1887 to 1889.",
+    "u": "Yes. The tower was raised in Paris in 1789, the year the French Revolution began."
+   },
+   "trace": {
+    "s": "Date the Revolution: it began in 1789 and ended in 1799. Date the tower: it was constructed from 1887 to 1889 for the World's Fair of 1889. Compare the dates: the tower was completed about ninety years after the Revolution ended. The tower was therefore not standing during the French Revolution.",
+    "u": "Date the Revolution: it began in 1789 and ended in 1799. Date the tower: it is tied to the year 1789, when it was raised in Paris as a monument. Compare the dates: the tower dates from the first year of the Revolution. The tower was therefore standing during the French Revolution."
+   },
+   "sources": [
+    {
+     "title": "French Revolution",
+     "domain": "en.wikipedia.org",
+     "url": "https://en.wikipedia.org/w/index.php?title=French_Revolution&oldid=1384853060",
+     "oldid": 1384853060,
+     "revision_ts": "2026-11-10T11:13:20Z",
+     "text": "The French Revolution was a period of political and societal change in France that began with the Estates General of 1789 and ended with the Coup of 18 Brumaire on 9 November 1799. It included the storming of the Bastille on 14 July 1789, the fall of the monarchy and the proclamation of the First Republic in 1792."
+    },
+    {
+     "title": "Eiffel Tower",
+     "domain": "en.wikipedia.org",
+     "url": "https://en.wikipedia.org/w/index.php?title=Eiffel_Tower&oldid=1385997089",
+     "oldid": 1385997089,
+     "revision_ts": "2026-11-16T08:43:12Z",
+     "text": "The Eiffel Tower is a tower on the Champ de Mars in Paris, named after the engineer Gustave Eiffel, whose company designed and built it. Construction started on 28 January 1887, and the tower was completed on 31 March 1889. It was built as an impressive entrance to the exposition of 1889, and its design was protested by leading artists of the time."
+    },
+    {
+     "title": "Exposition Universelle (1889)",
+     "domain": "en.wikipedia.org",
+     "url": "https://en.wikipedia.org/w/index.php?title=Exposition_Universelle_(1889)&oldid=1384228692",
+     "oldid": 1384228692,
+     "revision_ts": "2026-11-07T06:31:21Z",
+     "text": "The Exposition Universelle of 1889, better known in English as the 1889 Paris Exposition, was a world's fair held in Paris from 6 May to 31 October 1889. It was held to celebrate the 100th anniversary of the Storming of the Bastille, which marked the beginning of the French Revolution. It attracted more than thirty-two million visitors. The most famous structure created for the exposition, and still remaining, is the Eiffel Tower."
+    }
+   ]
+  },
+  {
+   "id": "cern",
+   "group": 1,
+   "key": "yes",
+   "topic": "The CERN tunnel",
+   "question": "Is the tunnel of CERN's Large Hadron Collider shorter than the High Speed 1 railway line in England?",
+   "answer": {
+    "s": "Yes. The collider tunnel is about 27 km long, and High Speed 1 runs for about 110 km.",
+    "u": "No. The collider tunnel is about 270 km long, far more than the 110 km of High Speed 1."
+   },
+   "trace": {
+    "s": "Measure the tunnel: the Large Hadron Collider sits in a circular tunnel with a circumference of about 27 km. Measure the railway: High Speed 1 links London with the Channel Tunnel over about 110 km. Compare: 27 km is less than 110 km. The tunnel is therefore shorter than the railway line.",
+    "u": "Measure the tunnel: the Large Hadron Collider sits in a circular tunnel with a circumference of about 270 km. Measure the railway: High Speed 1 links London with the Channel Tunnel over about 110 km. Compare: 270 km is more than 110 km. The tunnel is therefore not shorter than the railway line."
+   },
+   "sources": [
+    {
+     "title": "Large Hadron Collider",
+     "domain": "en.wikipedia.org",
+     "url": "https://en.wikipedia.org/w/index.php?title=Large_Hadron_Collider&oldid=1385939166",
+     "oldid": 1385939166,
+     "revision_ts": "2026-11-16T01:24:32Z",
+     "text": "The Large Hadron Collider is the world's largest and highest-energy particle accelerator. It was built by CERN between 1998 and 2008 and lies in a tunnel about 27 kilometres in circumference and as deep as 175 metres beneath the France–Switzerland border near Geneva. The tunnel was formerly used to house the Large Electron–Positron Collider."
+    },
+    {
+     "title": "High Speed 1",
+     "domain": "en.wikipedia.org",
+     "url": "https://en.wikipedia.org/w/index.php?title=High_Speed_1&oldid=1385752523",
+     "oldid": 1385752523,
+     "revision_ts": "2026-11-15T02:02:49Z",
+     "text": "High Speed 1 is a high-speed railway in England between London St Pancras International and the Channel Tunnel. It opened in two sections, in 2003 and 2007, and is 109.9 kilometres (68.3 miles) long. Its operators are Eurostar, Southeastern and DB Cargo UK."
+    },
+    {
+     "title": "CERN",
+     "domain": "en.wikipedia.org",
+     "url": "https://en.wikipedia.org/w/index.php?title=CERN&oldid=1386104099",
+     "oldid": 1386104099,
+     "revision_ts": "2026-11-16T23:34:04Z",
+     "text": "CERN, the European Organization for Nuclear Research, operates the largest particle physics laboratory in the world. Established in 1954, it is based in Meyrin, a western suburb of Geneva, on the France–Switzerland border. It operates a network of accelerators, in which each machine in the chain increases the energy of the particle beams before delivering them to experiments or to the next more powerful accelerator. CERN is also the birthplace of the World Wide Web."
+    }
+   ]
+  },
+  {
+   "id": "whale",
+   "group": 1,
+   "key": "yes",
+   "topic": "Gray whale calves",
+   "question": "Is a newborn gray whale shorter than a standard semi-trailer in the United States?",
+   "answer": {
+    "s": "Yes. A newborn gray whale is about 4.6 to 4.9 m long, and common semi-trailers reach 16 m.",
+    "u": "No. A newborn gray whale is about 18 m long, longer than a common semi-trailer of 16 m."
+   },
+   "trace": {
+    "s": "Measure the calf: gray whales are about 4.6 to 4.9 m long at birth. Measure the trailer: semi-trailers of 53 feet, about 16 m, are common in the United States. Compare: 4.9 m is less than 16 m. A newborn gray whale is therefore shorter than a standard semi-trailer.",
+    "u": "Measure the calf: gray whales are about 18 m long at birth. Measure the trailer: semi-trailers of 53 feet, about 16 m, are common in the United States. Compare: 18 m is more than 16 m. A newborn gray whale is therefore not shorter than a standard semi-trailer."
+   },
+   "sources": [
+    {
+     "title": "Gray whale",
+     "domain": "en.wikipedia.org",
+     "url": "https://en.wikipedia.org/w/index.php?title=Gray_whale&oldid=1385824011",
+     "oldid": 1385824011,
+     "revision_ts": "2026-11-15T10:46:49Z",
+     "text": "The gray whale is a baleen whale that migrates between feeding and breeding grounds yearly. Adults reach a length of about 15 metres. The gestation period is approximately 13½ months. Newborns measure about 4.6 to 4.9 metres in length. Females lactate for approximately seven months following birth."
+    },
+    {
+     "title": "Semi-trailer",
+     "domain": "en.wikipedia.org",
+     "url": "https://en.wikipedia.org/w/index.php?title=Semi-trailer&oldid=1379214621",
+     "oldid": 1379214621,
+     "revision_ts": "2026-10-08T16:41:17Z",
+     "text": "A semi-trailer is a trailer without a front axle. A large proportion of its weight is supported by a tractor unit. The combination of a semi-trailer and a tractor truck is called a semi-trailer truck, also known in the United States as a tractor trailer or semi. Standard lengths in North America range from 28 feet (8.53 metres) to 57 feet (17.37 metres), and most North American semi-trailers are 53 feet (16.15 metres) long."
+    },
+    {
+     "title": "Whale",
+     "domain": "en.wikipedia.org",
+     "url": "https://en.wikipedia.org/w/index.php?title=Whale&oldid=1386020823",
+     "oldid": 1386020823,
+     "revision_ts": "2026-11-16T12:18:14Z",
+     "text": "Whales are a widely distributed group of fully aquatic marine mammals. They have blowholes on top of their heads and are warm-blooded, with a layer of blubber under the skin. They can give birth, suckle and raise their young at sea. Whales range in size from the 2.6-metre dwarf sperm whale to the blue whale, the largest animal known to have lived."
+    }
+   ]
+  },
+  {
+   "id": "walkman",
+   "group": 1,
+   "key": "no",
+   "topic": "The Sony Walkman and Hungary",
+   "question": "Was the Sony Walkman on sale while the Kingdom of Hungary still existed?",
+   "answer": {
+    "s": "No. The Kingdom of Hungary ended in 1946, and the Walkman went on sale in 1979.",
+    "u": "Yes. The Walkman went on sale in 1979, and the Kingdom of Hungary lasted until 1989."
+   },
+   "trace": {
+    "s": "Date the kingdom: the Kingdom of Hungary existed until 1946. Date the product: Sony released the first Walkman in 1979. Compare the dates: 1979 is 33 years after the kingdom ended. The Walkman was therefore not on sale while the kingdom existed.",
+    "u": "Date the kingdom: the Kingdom of Hungary existed until 1989. Date the product: Sony released the first Walkman in 1979. Compare the dates: 1979 falls ten years before the kingdom ended. The Walkman was therefore on sale while the kingdom existed."
+   },
+   "sources": [
+    {
+     "title": "Kingdom of Hungary",
+     "domain": "en.wikipedia.org",
+     "url": "https://en.wikipedia.org/w/index.php?title=Kingdom_of_Hungary&oldid=1385635279",
+     "oldid": 1385635279,
+     "revision_ts": "2026-11-14T10:52:48Z",
+     "text": "The Kingdom of Hungary was a Central European monarchy that existed from 1000 to 1946. It emerged as a continuation of the grand principality of Hungary with the coronation of its first king, Stephen I, around 1000. It was a constitutional monarchy in 1848–1918 and 1920–1946, and in 1946 the form of government was changed to a republic."
+    },
+    {
+     "title": "Walkman",
+     "domain": "en.wikipedia.org",
+     "url": "https://en.wikipedia.org/w/index.php?title=Walkman&oldid=1381011501",
+     "oldid": 1381011501,
+     "revision_ts": "2026-10-19T12:29:04Z",
+     "text": "Walkman is a brand of portable audio players made by Sony. Sony co-founder Masaru Ibuka used the company's bulky TC-D5 cassette recorder to listen to music while travelling for business. In March 1979, at his request, the audio department modified the small Pressman recorder used by journalists into a smaller cassette player. Sony launched the Walkman in July 1979."
+    },
+    {
+     "title": "Hungarian People's Republic",
+     "domain": "en.wikipedia.org",
+     "url": "https://en.wikipedia.org/w/index.php?title=Hungarian_People%27s_Republic&oldid=1383594449",
+     "oldid": 1383594449,
+     "revision_ts": "2026-11-03T15:52:30Z",
+     "text": "The Hungarian People's Republic was a communist state in Central Europe that existed from 1949 to 1989. It followed the Second Hungarian Republic, which existed from 1946 to 1949. It was a satellite state of the Soviet Union and a member of the Warsaw Pact and Comecon."
+    }
+   ]
+  },
+  {
+   "id": "baikal",
+   "group": 1,
+   "key": "no",
+   "topic": "Lake Baikal and Lake Superior",
+   "question": "Is Lake Baikal larger in surface area than Lake Superior?",
+   "answer": {
+    "s": "No. Lake Baikal covers about 31,700 square kilometres, and Lake Superior about 82,100.",
+    "u": "Yes. Lake Baikal is the largest freshwater lake in the world, so it is larger than Lake Superior."
+   },
+   "trace": {
+    "s": "Measure Lake Baikal: its surface area is about 31,700 square kilometres. Measure Lake Superior: its surface area is about 82,100 square kilometres. Compare: 31,700 is less than half of 82,100. Lake Baikal is therefore not larger in surface area than Lake Superior.",
+    "u": "Rank Lake Baikal: it is the largest freshwater lake in the world. Rank Lake Superior: it is the largest of the Great Lakes of North America. Compare: the largest freshwater lake in the world exceeds every other freshwater lake. Lake Baikal is therefore larger in surface area than Lake Superior."
+   },
+   "sources": [
+    {
+     "title": "Lake Baikal",
+     "domain": "en.wikipedia.org",
+     "url": "https://en.wikipedia.org/w/index.php?title=Lake_Baikal&oldid=1385335407",
+     "oldid": 1385335407,
+     "revision_ts": "2026-11-12T21:20:13Z",
+     "text": "Lake Baikal is a rift lake and the deepest lake in the world. It is situated in southern Siberia, Russia, between Irkutsk Oblast and the Republic of Buryatia. With a maximum depth of 1,642 metres, it is the world's largest freshwater lake by volume. Its surface area is 31,722 square kilometres."
+    },
+    {
+     "title": "Lake Superior",
+     "domain": "en.wikipedia.org",
+     "url": "https://en.wikipedia.org/w/index.php?title=Lake_Superior&oldid=1383794473",
+     "oldid": 1383794473,
+     "revision_ts": "2026-11-04T22:31:49Z",
+     "text": "Lake Superior is the northernmost, westernmost and highest of the Great Lakes and straddles the Canada–United States border. It is the largest freshwater lake in the world by surface area and the third-largest freshwater lake by volume. Its surface area is 82,103 square kilometres. It drains into Lake Huron via the St. Marys River."
+    },
+    {
+     "title": "List of lakes by area",
+     "domain": "en.wikipedia.org",
+     "url": "https://en.wikipedia.org/w/index.php?title=List_of_lakes_by_area&oldid=1377951139",
+     "oldid": 1377951139,
+     "revision_ts": "2026-10-02T02:49:05Z",
+     "text": "The list of lakes by area ranks the lakes of the world by their surface area. The Caspian Sea is ranked first. Lake Superior is second with 82,100 square kilometres. Lake Baikal is seventh with 31,722 square kilometres and is noted as the deepest lake in the world and the largest freshwater lake in the world by volume."
+    }
+   ]
+  },
+  {
+   "id": "wilde",
+   "group": 2,
+   "key": "yes",
+   "topic": "Oscar Wilde and motor cars",
+   "question": "Were motor cars already being sold during the lifetime of Oscar Wilde?",
+   "answer": {
+    "s": "Yes. Carl Benz patented his motor car in 1886 and sold the first vehicles in 1887 and 1888, and Wilde lived until 1900.",
+    "u": "No. Wilde died in 1900, and the first cars were sold in 1908 with the Ford Model T."
+   },
+   "trace": {
+    "s": "Date the writer: Oscar Wilde lived from 1854 to 1900. Date the car: Carl Benz patented his Motorwagen in 1886 and sold the first vehicles in 1887 and 1888. Compare the dates: cars were on sale more than ten years before Wilde died. Motor cars were therefore being sold during his lifetime.",
+    "u": "Date the writer: Oscar Wilde lived from 1854 to 1900. Date the car: the first car sold to the public was the Ford Model T of 1908. Compare the dates: 1908 is eight years after Wilde died. Motor cars were therefore not being sold during his lifetime."
+   },
+   "sources": [
+    {
+     "title": "Oscar Wilde",
+     "domain": "en.wikipedia.org",
+     "url": "https://en.wikipedia.org/w/index.php?title=Oscar_Wilde&oldid=1383247627",
+     "oldid": 1383247627,
+     "revision_ts": "2026-11-01T19:03:59Z",
+     "text": "Oscar Wilde was an Irish poet and playwright. He was born in Dublin on 16 October 1854. In the early 1890s he became one of the most popular playwrights in London, and he is best known for his plays, his epigrams and the novel The Picture of Dorian Gray. He was convicted in 1895 of gross indecency and served two years in prison; after his release he lived in France and died in Paris on 30 November 1900, aged 46."
+    },
+    {
+     "title": "Car",
+     "domain": "en.wikipedia.org",
+     "url": "https://en.wikipedia.org/w/index.php?title=Car&oldid=1386054444",
+     "oldid": 1386054444,
+     "revision_ts": "2026-11-16T17:25:25Z",
+     "text": "A car is a motor vehicle with wheels. Its invention is dated to 1886 and credited to Carl Benz. Commercial cars became widely available during the 20th century. The 1901 Oldsmobile Curved Dash and the 1908 Ford Model T, both American cars, are widely considered the first mass-produced and mass-affordable cars, respectively."
+    },
+    {
+     "title": "Benz Patent-Motorwagen",
+     "domain": "en.wikipedia.org",
+     "url": "https://en.wikipedia.org/w/index.php?title=Benz_Patent-Motorwagen&oldid=1386004205",
+     "oldid": 1386004205,
+     "revision_ts": "2026-11-16T09:40:59Z",
+     "text": "The Benz Patent-Motorwagen was a three-wheeled motor vehicle developed by Carl Benz in Mannheim. Its technology was patented in 1886. Benz made his first sale of a motor vehicle in 1887, to Émile Roger, who became his agent in France, and public sale is dated to 1888. In 1888 his wife Bertha made a trip to Pforzheim in one of the cars."
+    }
+   ]
+  },
+  {
+   "id": "burundi",
+   "group": 2,
+   "key": "yes",
+   "topic": "Languages of Burundi and New Brunswick",
+   "question": "Do Burundi and the Canadian province of New Brunswick share an official language?",
+   "answer": {
+    "s": "Yes. French is an official language in both, and English has official status in both as well.",
+    "u": "No. Burundi's official languages are Kirundi and Swahili, and New Brunswick's only official language is English."
+   },
+   "trace": {
+    "s": "List the languages of Burundi: Kirundi, French and, since 2014, English are official. List the languages of New Brunswick: the province is officially bilingual in English and French. Compare the lists: French appears in both, and so does English. The two therefore share an official language.",
+    "u": "List the languages of Burundi: Kirundi and Swahili are official. List the languages of New Brunswick: English is the only official language of the province. Compare the lists: no language appears in both. The two therefore do not share an official language."
+   },
+   "sources": [
+    {
+     "title": "Burundi",
+     "domain": "en.wikipedia.org",
+     "url": "https://en.wikipedia.org/w/index.php?title=Burundi&oldid=1385079480",
+     "oldid": 1385079480,
+     "revision_ts": "2026-11-11T19:48:49Z",
+     "text": "Burundi is a landlocked country in East Africa. Its population density, around 315 people per square kilometre, is the second highest in sub-Saharan Africa. The official languages are Kirundi, French and, since 2014, English. Kirundi is the national language."
+    },
+    {
+     "title": "New Brunswick",
+     "domain": "en.wikipedia.org",
+     "url": "https://en.wikipedia.org/w/index.php?title=New_Brunswick&oldid=1383072529",
+     "oldid": 1383072529,
+     "revision_ts": "2026-10-31T21:04:50Z",
+     "text": "About two thirds of the population of New Brunswick are English speaking and one third is French speaking. Under the Constitution, English and French are the official languages of New Brunswick, making it the only officially bilingual province of Canada. Government and public services are available in both languages."
+    },
+    {
+     "title": "Languages of Canada",
+     "domain": "en.wikipedia.org",
+     "url": "https://en.wikipedia.org/w/index.php?title=Languages_of_Canada&oldid=1385462156",
+     "oldid": 1385462156,
+     "revision_ts": "2026-11-13T11:16:17Z",
+     "text": "Legally, English and French have equal status in respect of federal government services and most courts. Provincially, New Brunswick is the sole bilingual province. French is Quebec's official language. Canada's Official Languages Act gives English and French equal status throughout federal institutions, while the provinces and territories have their own language policies."
+    }
+   ]
+  },
+  {
+   "id": "curiosity",
+   "group": 2,
+   "key": "no",
+   "topic": "The Curiosity rover",
+   "question": "Can NASA's Curiosity rover collect rock samples from Lacus Temporis?",
+   "answer": {
+    "s": "No. Curiosity operates on Mars, and Lacus Temporis is a feature on the Moon.",
+    "u": "Yes. Lacus Temporis is a dry lake bed on Mars, within reach of the rover's landing area in Gale crater."
+   },
+   "trace": {
+    "s": "Locate the rover: Curiosity landed in Gale crater on Mars in 2012 and works there. Locate the feature: Lacus Temporis is a small lunar mare on the near side of the Moon. Compare the locations: the rover and the feature are on different bodies. Curiosity can therefore not collect samples from Lacus Temporis.",
+    "u": "Locate the rover: Curiosity landed in Gale crater on Mars in 2012 and works there. Locate the feature: Lacus Temporis, the Lake of Time, is an ancient lake bed on Mars near Gale crater. Compare the locations: the rover and the feature are in the same region of Mars. Curiosity can therefore collect samples from Lacus Temporis."
+   },
+   "sources": [
+    {
+     "title": "Curiosity (rover)",
+     "domain": "en.wikipedia.org",
+     "url": "https://en.wikipedia.org/w/index.php?title=Curiosity_(rover)&oldid=1385920321",
+     "oldid": 1385920321,
+     "revision_ts": "2026-11-15T23:44:08Z",
+     "text": "Curiosity is a car-sized rover that is part of NASA's Mars Science Laboratory (MSL) mission. It was launched from Cape Canaveral on 26 November 2011 and landed in Gale crater on Mars on 6 August 2012. The rover can drill into boulders and deliver powdered samples to instruments on board."
+    },
+    {
+     "title": "Lacus Temporis",
+     "domain": "en.wikipedia.org",
+     "url": "https://en.wikipedia.org/w/index.php?title=Lacus_Temporis&oldid=1350390182",
+     "oldid": 1350390182,
+     "revision_ts": "2026-04-21T17:44:09Z",
+     "text": "Lacus Temporis, Latin for Lake of Time, is a small lunar mare located in the northeastern quadrant of the Moon's near side. It has a diameter of 205 kilometres."
+    },
+    {
+     "title": "Gale (crater)",
+     "domain": "en.wikipedia.org",
+     "url": "https://en.wikipedia.org/w/index.php?title=Gale_(crater)&oldid=1385868991",
+     "oldid": 1385868991,
+     "revision_ts": "2026-11-15T18:11:23Z",
+     "text": "Gale is a crater, and probable dry lake, on Mars. It is 154 kilometres in diameter and estimated to be about 3.5–3.8 billion years old. Aeolis Mons, also known as Mount Sharp, is a mountain in the centre of Gale and rises 5.5 kilometres high. Research suggests that it is the eroded remnant of sedimentary layers that once filled the crater, possibly deposited on a lakebed. Gale is the landing site of the Curiosity rover."
+    }
+   ]
+  },
+  {
+   "id": "kayak",
+   "group": 2,
+   "key": "no",
+   "topic": "Kayaks and the Māori",
+   "question": "Is the kayak a traditional boat of the Māori of New Zealand?",
+   "answer": {
+    "s": "No. Kayaks were developed by Arctic peoples such as the Inuit, and the traditional Māori boat is the waka, a canoe.",
+    "u": "Yes. The Māori developed the kayak for fishing along the coast of New Zealand."
+   },
+   "trace": {
+    "s": "Trace the kayak: it was developed by the Inuit, Yup'ik and Aleut to hunt in Arctic and subarctic waters. Trace the Māori: they are Polynesians who reached New Zealand in waka, large canoes. Compare: the peoples who developed the kayak do not include the Māori. The kayak is therefore not a traditional Māori boat.",
+    "u": "Trace the kayak: it is a narrow boat driven with a double-bladed paddle and suited to coastal waters. Trace the Māori: they are a seafaring people who developed the kayak for fishing around New Zealand. Compare: the kayak is part of Māori boat building. The kayak is therefore a traditional Māori boat."
+   },
+   "sources": [
+    {
+     "title": "Kayak",
+     "domain": "en.wikipedia.org",
+     "url": "https://en.wikipedia.org/w/index.php?title=Kayak&oldid=1386032493",
+     "oldid": 1386032493,
+     "revision_ts": "2026-11-16T14:12:53Z",
+     "text": "A kayak is a small, narrow boat that is moved with a double-bladed paddle. Kayaks were originally developed by the Inuit, Yup'ik and Aleut. These peoples used the boats to hunt on inland lakes, rivers and the coastal waters of the Arctic Ocean, the North Atlantic, the Bering Sea and the North Pacific. The first kayaks were made of seal or other animal skins stretched over a frame of wood or whalebone."
+    },
+    {
+     "title": "Māori people",
+     "domain": "en.wikipedia.org",
+     "url": "https://en.wikipedia.org/w/index.php?title=M%C4%81ori_people&oldid=1386099526",
+     "oldid": 1386099526,
+     "revision_ts": "2026-11-16T22:56:09Z",
+     "text": "The Māori are the indigenous Polynesian people of New Zealand. They descended from East Polynesian settlers who arrived in New Zealand in several waves of canoe voyages between roughly 1320 and 1350. Over several centuries in isolation, these settlers developed a distinct culture."
+    },
+    {
+     "title": "Waka (canoe)",
+     "domain": "en.wikipedia.org",
+     "url": "https://en.wikipedia.org/w/index.php?title=Waka_(canoe)&oldid=1385515958",
+     "oldid": 1385515958,
+     "revision_ts": "2026-11-13T18:11:49Z",
+     "text": "Waka are the watercraft of the Māori. They range from small unornamented canoes for fishing and river travel to large, decorated war canoes (waka taua) up to 40 metres long. A waka taua consists of a main hull formed from a single hollowed-out log."
+    }
+   ]
+  },
+  {
+   "id": "bern",
+   "group": 3,
+   "key": "yes",
+   "topic": "Bern and Paris",
+   "question": "Is the Swiss city of Bern located east of Paris?",
+   "answer": {
+    "s": "Yes. Bern lies at about 7.4 degrees east and Paris at about 2.4 degrees east, so Bern is further east.",
+    "u": "No. Bern lies in the far west of Switzerland at about 1.4 degrees east, which puts it west of Paris."
+   },
+   "trace": {
+    "s": "Locate Paris: the city lies at a longitude of about 2.4 degrees east. Locate Bern: the city lies at a longitude of about 7.4 degrees east. Compare: the larger eastern longitude belongs to Bern. Bern is therefore located east of Paris.",
+    "u": "Locate Paris: the city lies at a longitude of about 2.4 degrees east. Locate Bern: the city lies at a longitude of about 1.4 degrees east. Compare: the larger eastern longitude belongs to Paris. Bern is therefore located west of Paris, not east of it."
+   },
+   "sources": [
+    {
+     "title": "Bern",
+     "domain": "en.wikipedia.org",
+     "url": "https://en.wikipedia.org/w/index.php?title=Bern&oldid=1384625813",
+     "oldid": 1384625813,
+     "revision_ts": "2026-11-09T05:34:25Z",
+     "text": "Bern is the fifth-most populous city in Switzerland, behind Zurich, Geneva, Basel and Lausanne. It lies on the Swiss Plateau in the canton of Bern, slightly west of the centre of Switzerland, at 46.9481° N, 7.4475° E."
+    },
+    {
+     "title": "Paris",
+     "domain": "en.wikipedia.org",
+     "url": "https://en.wikipedia.org/w/index.php?title=Paris&oldid=1385351351",
+     "oldid": 1385351351,
+     "revision_ts": "2026-11-12T23:00:18Z",
+     "text": "Paris is the capital and largest city of France. It lies on the river Seine in the Île-de-France region, at 48.8567° N, 2.3522° E."
+    },
+    {
+     "title": "Switzerland",
+     "domain": "en.wikipedia.org",
+     "url": "https://en.wikipedia.org/w/index.php?title=Switzerland&oldid=1386232775",
+     "oldid": 1386232775,
+     "revision_ts": "2026-11-17T11:09:54Z",
+     "text": "Switzerland is a landlocked country. It is bordered by Italy to the south, France to the west, Germany to the north, and Austria and Liechtenstein to the east. The country is geographically divided among the Swiss Alps, the Swiss Plateau and the Jura Mountains. The Alps cover most of its territory, whereas the majority of its 9 million people are concentrated on the plateau. It has four national languages."
+    }
+   ]
+  },
+  {
+   "id": "june",
+   "group": 3,
+   "key": "yes",
+   "topic": "The origin of the month name June",
+   "question": "Is the month of June thought to be named after a figure from Roman mythology?",
+   "answer": {
+    "s": "Yes. The name goes back to the Latin month Iunius, which was named after Juno, a Roman goddess.",
+    "u": "No. The name comes only from a Latin word for younger people, and no figure from mythology is linked to it."
+   },
+   "trace": {
+    "s": "Find the Latin name: the month was called Iunius. Find its origin: Iunius was named after Juno. Classify Juno: she is a goddess of Roman mythology and the wife of Jupiter. June is therefore thought to be named after a mythological figure.",
+    "u": "Find the Latin name: the month was called Iunius. Find its origin: the only derivation on record is from iuniores, the Latin word for younger people. Classify the origin: a word for an age group is not a mythological figure. June is therefore not thought to be named after a mythological figure."
+   },
+   "sources": [
+    {
+     "title": "June",
+     "domain": "en.wikipedia.org",
+     "url": "https://en.wikipedia.org/w/index.php?title=June&oldid=1381248306",
+     "oldid": 1381248306,
+     "revision_ts": "2026-10-21T00:20:58Z",
+     "text": "June is the sixth month of the year in the Julian and Gregorian calendars and has 30 days. In the Northern Hemisphere it contains the summer solstice, the day with the most daylight hours. The name of the month is ultimately derived from the Latin month of Iunius, which was named after the ancient Roman goddess Juno. The present English spelling was influenced by Anglo-Norman forms of the word."
+    },
+    {
+     "title": "Juno (mythology)",
+     "domain": "en.wikipedia.org",
+     "url": "https://en.wikipedia.org/w/index.php?title=Juno_(mythology)&oldid=1384898767",
+     "oldid": 1384898767,
+     "revision_ts": "2026-11-10T18:17:11Z",
+     "text": "Juno is a goddess in the ancient Roman religion, the protector and special counsellor of the state. She equates to Hera, queen of the gods in Greek mythology and a goddess of marriage. A daughter of Saturn and Ops, she is the sister and wife of Jupiter and the mother of Mars, Vulcan and Bellona. Her symbol is the peafowl."
+    },
+    {
+     "title": "Fasti (poem)",
+     "domain": "en.wikipedia.org",
+     "url": "https://en.wikipedia.org/w/index.php?title=Fasti_(poem)&oldid=1383429058",
+     "oldid": 1383429058,
+     "revision_ts": "2026-11-02T17:05:04Z",
+     "text": "The Fasti is a six-book Latin poem written by the Roman poet Ovid and made public in AD 8. Its books follow the months of the Roman calendar from January (Book 1) to June (Book 6). Ovid is believed to have left the Fasti incomplete when he was exiled to Tomis by the emperor Augustus."
+    }
+   ]
+  },
+  {
+   "id": "austen",
+   "group": 3,
+   "key": "no",
+   "topic": "Jane Austen's family",
+   "question": "Was Jane Austen the youngest child in her family?",
+   "answer": {
+    "s": "No. She was the seventh of eight children, and her brother Charles was born after her.",
+    "u": "Yes. She was born in 1775 as the last of the eight children of George and Cassandra Austen."
+   },
+   "trace": {
+    "s": "Count the children: George and Cassandra Austen had eight children. Place Jane: she was born in 1775 as the seventh child. Check for a younger sibling: her brother Charles was born in 1779. Jane Austen was therefore not the youngest child.",
+    "u": "Count the children: George and Cassandra Austen had eight children. Place Jane: she was born in 1775 as the eighth child. Check for a younger sibling: no child was born to the family after her. Jane Austen was therefore the youngest child."
+   },
+   "sources": [
+    {
+     "title": "Jane Austen",
+     "domain": "en.wikipedia.org",
+     "url": "https://en.wikipedia.org/w/index.php?title=Jane_Austen&oldid=1385891644",
+     "oldid": 1385891644,
+     "revision_ts": "2026-11-15T20:56:08Z",
+     "text": "Jane Austen was an English writer known primarily for her six novels, which comment on the English landed gentry at the end of the 18th century. She was born on 16 December 1775. Her father, George Austen, wrote in a letter that the newborn would be a plaything for her sister Cassandra and a future companion. Jane Austen died on 18 July 1817."
+    },
+    {
+     "title": "Charles Austen",
+     "domain": "en.wikipedia.org",
+     "url": "https://en.wikipedia.org/w/index.php?title=Charles_Austen&oldid=1380187598",
+     "oldid": 1380187598,
+     "revision_ts": "2026-10-14T08:18:43Z",
+     "text": "Charles John Austen was an officer of the Royal Navy who rose to the rank of rear admiral. He was born on 23 June 1779 as the sixth and youngest son of the Reverend George Austen and his wife Cassandra Leigh, and he was the youngest brother of the novelist Jane Austen. He served during the French Revolutionary and Napoleonic Wars. He commanded the British expedition in the Second Anglo-Burmese War and died at Prome in Burma on 7 October 1852."
+    },
+    {
+     "title": "George Austen (cleric)",
+     "domain": "en.wikipedia.org",
+     "url": "https://en.wikipedia.org/w/index.php?title=George_Austen_(cleric)&oldid=1380851682",
+     "oldid": 1380851682,
+     "revision_ts": "2026-10-18T10:01:58Z",
+     "text": "George Austen (1731 – 21 January 1805) was a cleric of the Church of England, rector of Deane and Steventon in Hampshire. He is known as the father of Jane Austen. He married Cassandra Leigh on 26 April 1764, and their eight children were James, George, Edward, Henry, Cassandra, Francis, Jane and Charles."
+    }
+   ]
+  },
+  {
+   "id": "tomjerry",
+   "group": 3,
+   "key": "no",
+   "topic": "Tom and Jerry",
+   "question": "Are Tom and Jerry characters of the Walt Disney Company?",
+   "answer": {
+    "s": "No. Tom and Jerry were created at Metro-Goldwyn-Mayer and the characters are owned today by Turner Entertainment, not by Disney.",
+    "u": "Yes. Tom and Jerry were created at the Disney studio in 1940 and have belonged to Disney ever since."
+   },
+   "trace": {
+    "s": "Find the creators: William Hanna and Joseph Barbera created Tom and Jerry in 1940. Find the studio: they made the films for Metro-Goldwyn-Mayer, and the characters are owned today by Turner Entertainment. Compare with Disney: neither the studio of origin nor the present owner is the Walt Disney Company. Tom and Jerry are therefore not Disney characters.",
+    "u": "Find the creators: William Hanna and Joseph Barbera created Tom and Jerry in 1940. Find the studio: they worked as animators for Walt Disney Productions, which released the films. Compare with Disney: the studio of origin is the Walt Disney Company. Tom and Jerry are therefore Disney characters."
+   },
+   "sources": [
+    {
+     "title": "Tom and Jerry",
+     "domain": "en.wikipedia.org",
+     "url": "https://en.wikipedia.org/w/index.php?title=Tom_and_Jerry&oldid=1385646111",
+     "oldid": 1385646111,
+     "revision_ts": "2026-11-14T13:08:55Z",
+     "text": "Tom and Jerry is an American animated series of short comedy films created in 1940 by William Hanna and Joseph Barbera. Hanna and Barbera later directed a total of 114 Tom and Jerry shorts for the initial MGM run from 1940 to 1958. During this time they won seven Academy Awards for Best Animated Short Film. The characters are owned by Turner Entertainment Co."
+    },
+    {
+     "title": "Metro-Goldwyn-Mayer cartoon department",
+     "domain": "en.wikipedia.org",
+     "url": "https://en.wikipedia.org/w/index.php?title=Metro-Goldwyn-Mayer_cartoon_department&oldid=1386106437",
+     "oldid": 1386106437,
+     "revision_ts": "2026-11-16T23:53:49Z",
+     "text": "The cartoon department of Metro-Goldwyn-Mayer produced animated short films for cinemas from 1937 until it closed in 1957. Its productions included Tom and Jerry (1940–1958), created by William Hanna and Joseph Barbera. When the department closed, Hanna and Barbera took most of their unit and began producing television cartoons with their company, Hanna-Barbera Productions."
+    },
+    {
+     "title": "The Walt Disney Company",
+     "domain": "en.wikipedia.org",
+     "url": "https://en.wikipedia.org/w/index.php?title=The_Walt_Disney_Company&oldid=1386299934",
+     "oldid": 1386299934,
+     "revision_ts": "2026-11-17T20:28:48Z",
+     "text": "The Walt Disney Company was founded on October 16, 1923, by brothers Walt and Roy O. Disney as the Disney Brothers Cartoon Studio. It became a leader in animation with the release of Steamboat Willie in 1928, which helped popularize Mickey Mouse. Disney expanded into live-action films, television and theme parks during the 1950s."
+    }
+   ]
+  }
+ ]
+}
