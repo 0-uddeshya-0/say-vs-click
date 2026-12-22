@@ -28,7 +28,7 @@ export function DebriefScreen({ s }: { s: Snapshot }) {
         {showDl ? (
           <Alert className="mt-8">
             <AlertDescription className="space-y-3">
-              <span className="block">{d.dlP(CONFIG.EMAIL)}</span>
+              <span className="block">{s.submit === "preview" ? d.dlPreview : d.dlP(CONFIG.EMAIL)}</span>
               <span className="flex flex-wrap gap-2">
                 <Button variant="outline" onClick={() => study.downloadJson()}>{d.dl}</Button>
                 {s.submit === "failed" ? <Button variant="outline" onClick={() => study.resend()}>{d.retry}</Button> : null}

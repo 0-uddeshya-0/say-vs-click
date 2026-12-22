@@ -11,3 +11,7 @@ Online study for a master's thesis at Hochschule Neu-Ulm (HNU): source checking 
 | `web/LAUNCH.md` | Deployment, test and log reset, in order. |
 
 Other files in the root belong to the earlier version 2.5 and are not used by the current study.
+
+## Review link
+
+`https://0-uddeshya-0.github.io/say-vs-click/?preview` runs the whole study without contacting the data endpoint. Nothing is saved or sent, no participant number is used, and the record of the run can be downloaded at the end. This link is for review only, not for recruitment.

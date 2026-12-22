@@ -13,7 +13,7 @@ import { buildBody, summarize, type Parts } from "./payload.ts";
 import {
   ATTENTION_CORRECT, ATTENTION_Q_CORRECT, ATTENTION_OPTIONS, ATTENTION_PROMPT, TRUST_ITEMS, allFields, buildQ, drawOpenOrder, isOpen, missingOn, normalize, pagesFor,
 } from "./questionnaire.ts";
-import { SESSION_KEY, finalKey, getRaw, newSession, progressKey, readJson, remove, setRaw, writeJson } from "./store.ts";
+import { SESSION_KEY, finalKey, getRaw, newSession, progressKey, readJson, remove, setNamespace, setRaw, writeJson } from "./store.ts";
 import { API_VERSION, beacon, fetchStart, post } from "./submit.ts";
 import { buildRow, newCur, panelTick, ratingsComplete, recover, type Cur } from "./trial.ts";
 import type { AnswerValue, Attention, BlockRow, EventRec, Likert, Phase, Progress, Session, Snapshot, TrialPlan, TrialRow } from "./types.ts";
@@ -175,7 +175,11 @@ export function createStudy(opts: StudyOptions = {}) {
 
   function doInit() {
     const qs = new URLSearchParams(opts.search ?? (typeof location !== "undefined" ? location.search : ""));
-    const stored = readJson<Session>(SESSION_KEY), reset = qs.has("reset");
+    const preview = qs.has("preview");   // review link: the same study, but no request reaches the data endpoint
+    if (preview) CONFIG.ENDPOINT_URL = "";
+    setNamespace(preview ? "preview_" : "");
+    const stored = readJson<Session>(SESSION_KEY);
+    const reset = qs.has("reset") || (preview && !!stored?.done);   // a finished review run starts again
     const major = (v?: string): string => String(v || "v3").split(".")[0];
     const saved = stored && major(stored.sv) === major(CONFIG.STUDY_VERSION) ? stored : null;   // a session of an earlier major version cannot be resumed
     const wasDone = !!(saved && saved.done) && !reset;

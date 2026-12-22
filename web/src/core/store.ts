@@ -9,11 +9,15 @@ export const SESSION_KEY = "svc3_session";
 export const progressKey = (id: string): string => "svc3_progress_" + id;
 export const finalKey = (id: string): string => "svc3_final_" + id;   // the finished record, kept until the server has confirmed it
 
+/** A review run (?preview) keeps its progress under its own keys, so that it never touches a participant's session in the same browser. */
+let ns = "";
+export function setNamespace(prefix: string): void { ns = prefix; }
+
 const ls = (): Storage | null => { try { return globalThis.localStorage ?? null; } catch { return null; } };
 
-export function getRaw(key: string): string | null { try { return ls()?.getItem(key) ?? null; } catch { return null; } }
-export function setRaw(key: string, v: string): boolean { try { ls()?.setItem(key, v); return true; } catch { return false; } }
-export function remove(key: string): void { try { ls()?.removeItem(key); } catch { /* ignore */ } }
+export function getRaw(key: string): string | null { try { return ls()?.getItem(ns + key) ?? null; } catch { return null; } }
+export function setRaw(key: string, v: string): boolean { try { ls()?.setItem(ns + key, v); return true; } catch { return false; } }
+export function remove(key: string): void { try { ls()?.removeItem(ns + key); } catch { /* ignore */ } }
 export function readJson<T>(key: string): T | null { try { return JSON.parse(getRaw(key) || "null") as T | null; } catch { return null; } }
 export function writeJson(key: string, v: unknown): boolean { return setRaw(key, JSON.stringify(v)); }
 
