@@ -29,7 +29,7 @@ export function ConsentScreen({ code }: { code: string }) {
           {c.data.map((d) => <li key={d}>{d}</li>)}
         </ul>
 
-        <Collapsible className="mt-6">
+        <Collapsible className="mt-6" onOpenChange={(o) => study.aboutToggle(o)}>
           <CollapsibleTrigger className="group surface flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium text-link transition-colors hover:bg-[var(--subtle)]">
             <ChevronRight className="size-4 transition-transform duration-200 group-data-[state=open]:rotate-90" aria-hidden />{c.about}
           </CollapsibleTrigger>

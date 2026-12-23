@@ -59,11 +59,11 @@ describe("payload", () => {
   });
 
   test("summarize: totals from the rows", () => {
-    const row = (o: Partial<TrialRow>) => ({ correct: 0, decision: "reject", opened_any: 0, n_link_clicks: 0, n_link_menu: 0, n_chip_locked_clicks: 0, panel_expansions: 0, panel_expanded_ms: 0, restarts: 0,
+    const row = (o: Partial<TrialRow>) => ({ correct: 0, decision: "reject", opened_any: 0, n_link_clicks: 0, n_link_menu: 0, panel_expansions: 0, panel_expanded_ms: 0, restarts: 0,
       link_away_ms: 0, away_ms: 0, supported: 1, verification_success: 0, trial_ms: 1000, ...o }) as unknown as TrialRow;
     const s = summarize([row({ correct: 1, decision: "accept", n_link_clicks: 2, opened_any: 1, panel_expansions: 2, panel_expanded_ms: 500 }),
-      row({ supported: 0, decision: "reject", opened_any: 1, verification_success: 1, n_link_clicks: 1, n_chip_locked_clicks: 3, restarts: 1, away_ms: 7 }), row({ supported: 0, correct: 1 })]);
-    assert.deepEqual(s, { n_correct: 2, n_accept: 1, n_trials_source_opened: 2, n_trials_link_clicked: 2, n_link_clicks: 3, n_link_menu: 0, n_chip_locked_clicks: 3, n_panel_expansions: 2, panel_expanded_ms: 500,
+      row({ supported: 0, decision: "reject", opened_any: 1, verification_success: 1, n_link_clicks: 1, restarts: 1, away_ms: 7 }), row({ supported: 0, correct: 1 })]);
+    assert.deepEqual(s, { n_correct: 2, n_accept: 1, n_trials_source_opened: 2, n_trials_link_clicked: 2, n_link_clicks: 3, n_link_menu: 0, n_panel_expansions: 2, panel_expanded_ms: 500,
       n_restarts: 1, link_away_ms: 0, away_ms: 7, n_unsupported_rejected: 2, n_verification_success: 1, trials_ms: 3000 });
   });
 
@@ -71,7 +71,7 @@ describe("payload", () => {
     h.browser("?list=3");
     // an earlier page load left 3000 events of low priority behind
     const id = "11111111-2222-3333-4444-555555555555";
-    h.env.storage.setItem("svc3_session", JSON.stringify({ session_id: id, list: 3, items_version: "v3-2026-12-17", sv: "v4.0-2026-12-18", seed: 42, src: "", started_at: new Date(h.env.clock.date()).toISOString(), done: false, saved: false, started: false, starts: {}, qorder: ["study_about", "decide_sources", "trace_use"] }));
+    h.env.storage.setItem("svc3_session", JSON.stringify({ session_id: id, list: 3, items_version: "v3-2026-12-17", sv: "v5.0-2026-12-23", seed: 42, src: "", started_at: new Date(h.env.clock.date()).toISOString(), done: false, saved: false, started: false, starts: {}, qorder: ["study_about", "decide_sources", "trace_use"] }));
     const old: EventRec[] = Array.from({ length: 3000 }, (_, i) => ev(i % 3 ? "text_select" : "visibility", i + 1, 100));
     h.env.storage.setItem("svc3_progress_" + id, JSON.stringify({ events: old, trialRows: [], A: {}, attention: null, topics: {} }));
     const s = h.load("?list=3");

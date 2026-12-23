@@ -14,11 +14,9 @@ describe("recovery", () => {
     const s1 = await toTrial1(h, S); const env = h.env;
     playTrial(env, s1, { links: [1] });                                                       // trial 1 finished (row 0)
     // trial 2 (index 2) in progress
-    s1.lockedChipClick(1); s1.lockedChipClick(2);
+    s1.rate("familiarity", 3); s1.unlockSources();
     s1.panelToggle(true); env.clock.advance(1000); s1.panelToggle(false);
-    s1.rate("familiarity", 3); 
     s1.panelToggle(true); env.clock.advance(400); s1.panelToggle(false);
-    s1.unlockSources();
     s1.sourceLink(2, click(), "click"); env.clock.advance(800); env.blur(); env.clock.advance(5000); env.focus();
     s1.sourceLink(3, click({ ctrlKey: true }), "click");
     s1.sourceLink(3, { type: "contextmenu", target: null }, "contextmenu");
@@ -34,15 +32,12 @@ describe("recovery", () => {
     assert.equal(snap.phase, "trial"); assert.equal(snap.trialNumber, 2); assert.equal(snap.trial!.step, "A");
     assert.equal(snap.trial!.familiarity, null, "the rating starts again after a reload"); assert.equal(snap.trial!.panelOpen, false);
     // finish trial 2 in the new page
-    s2.lockedChipClick(1);
-    s2.panelToggle(true); env.clock.advance(250); s2.panelToggle(false);
     s2.rate("familiarity", 4); s2.unlockSources();
+    s2.panelToggle(true); env.clock.advance(250); s2.panelToggle(false);
     s2.sourceLink(1, click(), "click"); s2.choose("accept"); s2.confirm();
     const row = progressOf(env).trialRows[1];
     assert.equal(row.trial_index, 2); assert.equal(row.restarts, 1);
-    assert.equal(row.n_chip_locked_clicks, 3);
-    assert.equal(row.panel_expansions, 3); assert.equal(row.panel_expanded_a_ms, 1000 + 400 + 250);
-    assert.equal(row.panel_before_rating, 1); assert.equal(row.panel_after_rating, 1);
+    assert.equal(row.panel_expansions, 3); assert.equal(row.panel_expanded_ms, 1000 + 400 + 250);
     assert.equal(row.n_link_clicks, 3); assert.equal(row.link_order, "2>3>1"); assert.equal(row.n_link_menu, 1); assert.equal(row.n_links_distinct, 3);
     assert.equal(row.away_ms, 7000); assert.equal(row.link_away_ms, 7000); assert.equal(row.n_away, 2);
     assert.equal(row.familiarity, 4);
@@ -126,7 +121,7 @@ describe("recovery", () => {
   test("the finished record that was never confirmed is sent again at the next visit", async () => {
     const S = "?list=2";
     h.browser(S); const s1 = h.load(S); const env = h.env;
-    env.handler = (url) => { if (url.includes("action=start")) return { ok: true, open: true, api: 9, list: 2 }; throw new Error("server down"); };
+    env.handler = (url) => { if (url.includes("action=start")) return { ok: true, open: true, api: 10, list: 2 }; throw new Error("server down"); };
     await toPractice(s1); playTrial(env, s1); s1.nextFromPracticeDone(); s1.startBlock();
     for (let i = 0; i < 8; i++) { playTrial(env, s1); settle(s1, 4); }
     answerQuestionnaire(s1); await tick(); await tick();

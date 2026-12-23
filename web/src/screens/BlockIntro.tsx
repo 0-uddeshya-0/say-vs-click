@@ -13,10 +13,9 @@ export function BlockIntroScreen({ s }: { s: Snapshot }) {
     <Page>
       <h1 className="text-balance text-[28px] font-semibold leading-9 tracking-[-0.02em]">{b.h(s.block, PARTS)}</h1>
       <div className="mt-5 space-y-4 text-base leading-[26px] text-foreground/90">
-        <p>{s.trace ? b.trace : s.block > 1 ? b.plainAfter : b.plain}</p>
         <p>{s.block > 1 ? b.same : b.first}</p>
       </div>
-      <Button size="lg" className="mt-8 h-12 px-6 text-[15px]" onClick={() => study.startBlock()}>{b.go(s.block)}</Button>
+      <Button size="lg" className="mt-8 h-12 px-6 text-[15px]" onClick={(e) => { if (e.detail <= 1) study.startBlock() }}>{b.go(s.block)}</Button>
     </Page>
   )
 }

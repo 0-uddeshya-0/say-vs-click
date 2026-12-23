@@ -1,3 +1,4 @@
+import { ChevronRight } from "lucide-react"
 import { Page } from "@/components/study/Shell"
 import { Alert, AlertDescription } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
@@ -11,6 +12,16 @@ import { cn } from "@/lib/utils"
 
 type Q = Snapshot["questionnaire"]
 
+/** Picture of the Reasoning panel as it looked above an answer, for participants who do not remember it by name. */
+function PanelPicture() {
+  return (
+    <div role="img" aria-label={COPY.q.panelAlt} className="mt-3 w-full max-w-[280px] rounded-lg border border-border p-3">
+      <p className="flex items-center gap-1 text-[15px] text-muted-foreground">{COPY.trial.reasoning}<ChevronRight className="size-4" aria-hidden /></p>
+      <div className="mt-2 space-y-1.5" aria-hidden><div className="h-2 w-[92%] rounded bg-border" /><div className="h-2 w-[68%] rounded bg-border" /></div>
+    </div>
+  )
+}
+
 function Field({ name, value, missing }: { name: string; value: string | number | string[] | undefined; missing: boolean }) {
   const f = QFIELDS[name]
   if (!f) return null
@@ -21,6 +32,7 @@ function Field({ name, value, missing }: { name: string; value: string | number 
         {f.label}{f.optional ? <span className="ml-2 font-normal text-muted-foreground">({COPY.q.optional})</span> : null}
       </Label>
       {f.hint ? <p className="mt-1 text-[13px] text-muted-foreground">{f.hint}</p> : null}
+      {name === "trace_use" ? <PanelPicture /> : null}
       {f.kind === "open" ? (
         <Textarea id={id} rows={3} maxLength={600} value={typeof value === "string" ? value : ""} onChange={(e) => study.setAnswer(name, e.target.value)} className="mt-3 min-h-24 resize-y rounded-xl bg-card text-[15px]" aria-invalid={missing || undefined} />
       ) : (

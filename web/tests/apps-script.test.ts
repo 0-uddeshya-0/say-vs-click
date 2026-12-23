@@ -22,11 +22,11 @@ describe("apps-script", () => {
     }
     assert.equal(g.plain("SESSION_COLS").indexOf("session_id"), 1); assert.equal(g.plain("SESSION_COLS").indexOf("final"), 2);
     for (const t of ["item", "key", "decision", "link_order", "age", "open_why", "q_open_order", "topic_knowledge_mode", "src", "started_at"]) assert.ok(g.plain("TEXT_COLS").includes(t), t);
-    assert.equal(g.doGet({}).api, 9);
+    assert.equal(g.doGet({}).api, 10);
   });
 
   test("a payload from the simulated session lands in the right columns of sessions, trials and events", async () => {
-    const body = await finalBody("?list=5&src=public", { open_why: "12", study_about: "1/2", comment: "=1+1", trace_use: "18-24" });
+    const body = await finalBody("?list=5&src=public", { open_why: "12", skip_why: "1/2", comment: "=1+1", trace_use: "18-24" });
     const rec = JSON.parse(body), g = loadScript();
     assert.deepEqual(g.post(body), { ok: true });
 
@@ -43,7 +43,7 @@ describe("apps-script", () => {
       assert.equal(typeof cell(k), typeof want, k);
       assert.equal(typeof cell(k) === "string" ? (cell(k) as string).trim() : cell(k), want, "sessions." + k);
     }
-    assert.equal(cell("open_why"), "12", "number-like text stays text"); assert.equal(cell("study_about"), "1/2"); assert.equal(cell("trace_use"), "18-24");
+    assert.equal(cell("open_why"), "12", "number-like text stays text"); assert.equal(cell("skip_why"), "1/2"); assert.equal(cell("trace_use"), "18-24");
     assert.equal(cell("comment"), " =1+1", "text that starts with = is stored with one leading space, not as a formula");
     assert.equal(cell("attention_q"), 2); assert.equal(typeof cell("attention_q"), "number");
     assert.equal(cell("src"), "public"); assert.equal(cell("trace_first"), 1); assert.equal(cell("set"), 0); assert.equal(cell("unsupported_group"), 1); assert.equal(cell("item_swap"), 0); assert.equal(cell("device_gate"), 1);
@@ -87,15 +87,15 @@ describe("apps-script", () => {
     const lists = Array.from({ length: 18 }, () => g.doGet({ action: "start" }));
     assert.deepEqual(lists.map((j) => j.list), [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 0, 1]);
     assert.ok(lists.every((j) => j.ok && j.open === true && j.items === null && j.practice === null && j.items_version === null));
-    g.props.set("STUDY_OPEN", "false"); assert.deepEqual(g.doGet({ action: "start" }), { ok: true, open: false, api: 9 });
-    assert.ok(lists.every((j) => j.api === 9));
+    g.props.set("STUDY_OPEN", "false"); assert.deepEqual(g.doGet({ action: "start" }), { ok: true, open: false, api: 10 });
+    assert.ok(lists.every((j) => j.api === 10));
   });
 
   test("start stays closed, without counting a participant, while a sheet still has the header of api 6", () => {
     const g = loadScript();
     g.ss.insertSheet("sessions").appendRow(["received_at", "session_id", "final", "study_version", "items_version", "list", "src"]);
     const r = g.doGet({ action: "start" });
-    assert.deepEqual(r, { ok: true, open: false, api: 9, error: "sessions" });
+    assert.deepEqual(r, { ok: true, open: false, api: 10, error: "sessions" });
     assert.equal(g.props.get("N_STARTED") ?? null, null, "the rotation counter did not move");
     g.sheets.delete("sessions");
     assert.equal(g.doGet({ action: "start" }).open, true);
@@ -188,7 +188,7 @@ describe("readable sheets and grid size", () => {
     assert.equal(cell("open_why"), "I looked when unsure"); assert.equal(cell("skip_why"), "I already knew it");
     assert.equal(cell("answers_with_source_opened"), rec.meta.n_trials_source_opened); assert.equal(cell("attention_ok"), rec.meta.attention_check_ok === 1 && rec.meta.attention_q_ok === 1 ? "yes" : "no");
     const documented = g.sheets.get("codebook")!.rows.map((r) => String(r[1]));
-    for (const k of ["open_why", "skip_why", "trace_use", "study_about", "opened_any", "familiarity"]) assert.ok(documented.some((d) => d.includes(k)), k);
+    for (const k of ["open_why", "skip_why", "trace_use", "answer_ms", "opened_any", "familiarity"]) assert.ok(documented.some((d) => d.includes(k)), k);
   });
 
   test("more than 1,000 event rows and more than 26 columns fit, because the grid is enlarged first", async () => {
@@ -215,9 +215,9 @@ describe("questionnaire answers of someone who leaves early", () => {
     h.browser("?list=1"); const s = h.load("?list=1"); const env = h.env;
     await toPractice(s); playTrial(env, s); s.nextFromPracticeDone(); s.startBlock();
     for (let i = 0; i < 8; i++) { playTrial(env, s); settle(s, 4); }
-    s.setAnswer("study_about", "about sources"); s.nextPage(); s.setAnswer("open_why", "it sounded odd");
+    s.setAnswer("open_why", "it sounded odd");
     env.win.emit("pagehide", {}); await tick();
     const last = [...env.posts().map((p) => JSON.parse(p.body)), ...env.beacons?.map((b: any) => JSON.parse(b.body)) ?? []].filter((b) => b.meta.final === false).pop();
-    assert.equal(last.questionnaire.study_about, "about sources"); assert.equal(last.questionnaire.open_why, "it sounded odd");
+    assert.equal(last.questionnaire.open_why, "it sounded odd");
   });
 });

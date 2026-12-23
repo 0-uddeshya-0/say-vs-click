@@ -16,7 +16,7 @@ export const CONFIG: Config = {
   ENDPOINT_URL: (import.meta as { env?: Record<string, string | undefined> }).env?.VITE_ENDPOINT_URL ?? "https://script.google.com/macros/s/AKfycbwa3h1yjsMKIgUfV0SqqofQBoUASGQgcKvmrSInK6XFwYGeeyr3swBz0u2q4RmFO-3r-w/exec",
   RESEARCHER: "Uddeshya Singh",
   EMAIL: "uddeshya.singh@student.hnu.de",
-  STUDY_VERSION: "v4.2-2026-12-22",
+  STUDY_VERSION: "v5.0-2026-12-23",
   TOPIC_KNOWLEDGE: "per_trial",
   DEVICE_GATE: true,
 };

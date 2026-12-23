@@ -1,6 +1,6 @@
 /* Network: start info, posting the finished record with retries, the pagehide beacon. */
 /** The version of apps-script.gs that this app writes for. An endpoint that answers with another one stays closed. */
-export const API_VERSION = 9;
+export const API_VERSION = 10;
 import { CONFIG } from "./config.ts";
 
 export interface StartInfo { open?: boolean; list?: number; api?: number; error?: string }

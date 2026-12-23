@@ -65,16 +65,13 @@ export interface TrialRow {
   familiarity: number | "";
   rating_ms: number;
   step_b_ms: number;
+  answer_ms: number;
+  decide_ms: number;
   first_choice_ms: number;
   trial_ms: number;
   decision_changes: number;
-  n_chip_locked_clicks: number;
   panel_expansions: number;
   panel_expanded_ms: number;
-  panel_expanded_a_ms: number;
-  panel_expanded_b_ms: number;
-  panel_before_rating: 0 | 1;
-  panel_after_rating: 0 | 1;
   n_link_clicks: number;
   n_link_menu: number;
   n_links_distinct: number;

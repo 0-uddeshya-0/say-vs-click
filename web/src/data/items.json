@@ -6,39 +6,39 @@
  "practice": {
   "id": "practice",
   "group": -1,
-  "key": "no",
-  "topic": "Mount Everest",
-  "question": "Is Mount Everest located in South America?",
+  "key": "yes",
+  "topic": "the Sahara",
+  "question": "Is the Sahara larger than Australia?",
   "answer": {
-   "s": "No. Mount Everest lies in the Himalayas in Asia, on the border between Nepal and China."
+   "s": "Yes. The Sahara covers about 9.2 million square kilometres, and Australia covers about 7.7 million."
   },
   "trace": {
-   "s": "Locate the mountain: Mount Everest is part of the Himalayas. Locate the range: the Himalayas lie in Asia. Mount Everest is therefore not in South America."
+   "s": "Find the size of the Sahara: about 9.2 million square kilometres. Find the size of Australia: about 7.7 million square kilometres. The Sahara is therefore larger."
   },
   "sources": [
    {
-    "title": "Mount Everest",
+    "title": "Sahara",
     "domain": "en.wikipedia.org",
-    "url": "https://en.wikipedia.org/w/index.php?title=Mount_Everest&oldid=1385118046",
-    "oldid": 1385118046,
-    "revision_ts": "2026-11-12T00:02:42Z",
-    "text": "Mount Everest is the highest mountain on Earth above sea level. It belongs to the Mahalangur Himal, a part of the Himalayas, and the border between Nepal and China runs across its summit. Its height was most recently established as 8,848.86 metres. The first confirmed ascent was made in 1953 by Edmund Hillary and Tenzing Norgay."
+    "url": "https://en.wikipedia.org/w/index.php?title=Sahara&oldid=1380508422",
+    "oldid": 1380508422,
+    "revision_ts": "2026-10-16T04:18:26Z",
+    "text": "The Sahara is a desert across North Africa. With an area of about 9.2 million square kilometres, it is the largest hot desert in the world."
    },
    {
-    "title": "Himalayas",
+    "title": "Australia",
     "domain": "en.wikipedia.org",
-    "url": "https://en.wikipedia.org/w/index.php?title=Himalayas&oldid=1385230112",
-    "oldid": 1385230112,
-    "revision_ts": "2026-11-12T12:08:13Z",
-    "text": "The Himalayas are a mountain range in Asia that separates the plains of the Indian subcontinent from the Tibetan Plateau. The range contains many of the highest peaks on Earth and runs through five countries: Nepal, China, Pakistan, Bhutan and India. Several of the great rivers of Asia rise in or near it."
+    "url": "https://en.wikipedia.org/w/index.php?title=Australia&oldid=1386101406",
+    "oldid": 1386101406,
+    "revision_ts": "2026-11-16T23:12:02Z",
+    "text": "Australia is a country that comprises the mainland of the Australian continent, the island of Tasmania and many smaller islands. Its area is about 7.7 million square kilometres."
    },
    {
-    "title": "Andes",
+    "title": "Desert",
     "domain": "en.wikipedia.org",
-    "url": "https://en.wikipedia.org/w/index.php?title=Andes&oldid=1384202523",
-    "oldid": 1384202523,
-    "revision_ts": "2026-11-07T03:14:46Z",
-    "text": "The Andes are the longest continental mountain range in the world. They run along the western edge of South America through seven countries. Their highest peak is Aconcagua in Argentina, at about 6,961 metres the highest mountain outside Asia."
+    "url": "https://en.wikipedia.org/w/index.php?title=Desert&oldid=1386172005",
+    "oldid": 1386172005,
+    "revision_ts": "2026-11-17T02:40:28Z",
+    "text": "A desert is a landscape where little precipitation occurs. The largest deserts are in the polar regions, and the Sahara is the largest hot desert."
    }
   ]
  },

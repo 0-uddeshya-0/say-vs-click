@@ -13,7 +13,7 @@ cat("Passed both attention checks:", sum(s$attention_check_ok == 1 & s$attention
 s$order_c <- s$trace_first - 0.5   # block order, centred: +0.5 panel block first, -0.5 panel block second
 s$passed <- s$attention_check_ok == 1 & s$attention_q_ok == 1
 d$order_c <- s$order_c[match(d$session_id, s$session_id)]
-d$reject <- as.integer(d$decision == "reject")
+d$reject <- as.integer(d$decision == "reject")   # d$correct: accepted a supported or rejected a contradicted answer
 items <- paste0("trust_", 1:8); b$trust_6 <- 6 - b$trust_6; b$trust <- rowMeans(b[, items])
 
 # logistic mixed model; the random slope is dropped when the fit is singular or fails
@@ -31,10 +31,13 @@ report <- function(label, m) {
 
 u <- d[d$supported == 0, ]
 report("H1a: source opened (trace against no trace)", fit("opened_any", d))
-report("H1b: contradicted answer rejected", fit("reject", u))
-report("Check on H1b: supported answer rejected", fit("reject", d[d$supported == 1, ]))
+report("H1b: correct decision (appropriate reliance, all answers)", fit("correct", d))
+report("Part of H1b: contradicted answer rejected", fit("reject", u))
+report("Part of H1b: supported answer rejected (a negative effect means more correct acceptance)", fit("reject", d[d$supported == 1, ]))
+# H1b pools all eight answers, so a general shift towards accepting would cancel out. This model shows whether the effect differs by support.
+print(summary(fit("reject", d, "+ supported + trace:supported"))$coefficients)   # exploratory: does the trace effect differ by support
 cat("\nShares by condition (0 = no panel, 1 = panel)\n")
-print(aggregate(opened_any ~ trace, d, mean)); print(aggregate(reject ~ trace + supported, d, mean))
+print(aggregate(opened_any ~ trace, d, mean)); print(aggregate(correct ~ trace, d, mean)); print(aggregate(reject ~ trace + supported, d, mean))
 
 # one row per participant: difference between the panel block and the other block
 wide <- function(x, value) { m <- tapply(x[[value]], list(x$session_id, x$trace), mean); data.frame(session_id = rownames(m), no = m[, "0"], yes = m[, "1"]) }
@@ -59,6 +62,8 @@ cat(sprintf("\nExploratory indirect effect %.4f, bootstrap 95%% CI %.4f to %.4f\
 d <- merge(d, s[, c("session_id", "habit_check", "ai_use")], by = "session_id")
 d$habit <- as.integer(factor(d$habit_check, c("never", "rarely", "sometimes", "often", "always")))
 d$use <- as.integer(factor(d$ai_use, c("never", "lt_monthly", "monthly", "weekly", "daily")))
+# A restarted question shows the rating page again after the answer may have been seen: that rating is not a pre-task rating.
+d$familiarity[d$restarts > 0] <- NA
 report("H1a with covariates (familiarity, habit of checking, AI use)", fit("opened_any", d, "+ familiarity + habit + use"))
 
 # first block only, between participants (no carryover)
@@ -72,10 +77,10 @@ for (i in 1:2) cat(sprintf("Block %d: alpha %.2f (8 items), %.2f (without item 6
 # sensitivity analyses
 passed <- s$session_id[which(s$passed)]
 report("Sensitivity: H1a, only participants who passed both attention checks", fit("opened_any", d[d$session_id %in% passed, ]))
-report("Sensitivity: H1b, only participants who passed both attention checks", fit("reject", u[u$session_id %in% passed, ]))
+report("Sensitivity: H1b, only participants who passed both attention checks", fit("correct", d[d$session_id %in% passed, ]))
 d$opened_wide <- as.integer(d$opened_any == 1 | (d$n_link_menu > 0 & d$link_away_ms > 0))   # also sources opened from the right-click menu
 report("Sensitivity: H1a, counting sources opened from the right-click menu", fit("opened_wide", d))
 
 # open answers for qualitative coding, next to what the log shows for the same person
-write.csv(s[, c("session_id", "n_trials_source_opened", "n_link_clicks", "n_panel_expansions", "n_correct", "open_why", "skip_why", "trace_use", "study_about", "comment")],
+write.csv(s[, c("session_id", "n_trials_source_opened", "n_link_clicks", "n_panel_expansions", "n_correct", "open_why", "skip_why", "trace_use", "comment")],
           "open_answers_for_coding.csv", row.names = FALSE)

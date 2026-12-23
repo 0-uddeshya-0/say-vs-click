@@ -5,7 +5,7 @@ import type { BlockRow, EventRec, TrialRow } from "./types.ts";
 export const MAX_BODY = 270000;
 const set = (s: string): Record<string, 1> => s.split(" ").reduce((o, k) => { o[k] = 1; return o; }, {} as Record<string, 1>);
 export const LOW_EVENTS = set("text_select copy contextmenu viewport zoom connectivity visibility window_blur window_focus chip_locked_click");
-export const CORE_EVENTS = set("session_start device start_info consent_given screen comprehension trial_start trial_restart trial_end rating_submit panel_expand panel_collapse " +
+export const CORE_EVENTS = set("session_start device start_info consent_given screen comprehension trial_start trial_restart trial_end rating_submit panel_expand panel_collapse sources_open sources_close " +
   "source_link_click source_link_contextmenu source_link_return decision_select decision_confirm away_start away_end attention_check topic_rating q_answer questionnaire_submit " +
   "rating_change session_end resume pagehide pageshow device_gate about_toggle scale_answer scale_submit");
 
@@ -43,7 +43,7 @@ export function summarize(rows: TrialRow[]) {
   return {
     n_correct: cnt((r) => r.correct === 1), n_accept: cnt((r) => r.decision === "accept"),
     n_trials_source_opened: cnt((r) => r.opened_any === 1), n_trials_link_clicked: cnt((r) => r.n_link_clicks > 0),
-    n_link_clicks: sum(rows, "n_link_clicks"), n_link_menu: sum(rows, "n_link_menu"), n_chip_locked_clicks: sum(rows, "n_chip_locked_clicks"),
+    n_link_clicks: sum(rows, "n_link_clicks"), n_link_menu: sum(rows, "n_link_menu"),
     n_panel_expansions: sum(rows, "panel_expansions"), panel_expanded_ms: sum(rows, "panel_expanded_ms"), n_restarts: sum(rows, "restarts"),
     link_away_ms: sum(rows, "link_away_ms"), away_ms: sum(rows, "away_ms"),
     n_unsupported_rejected: cnt((r) => r.supported === 0 && r.decision === "reject"), n_verification_success: sum(rows, "verification_success"),

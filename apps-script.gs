@@ -1,11 +1,12 @@
 /**
  * Data endpoint and admin backend for the study (Google Apps Script, free).
  *
- * api 9 (study v4, React app, within-participants: two blocks of four questions, the Reasoning panel in one block only, a trust scale after each block).
+ * api 10 (study v5, React app, within-participants: two blocks of four questions, the Reasoning panel in one block only, a trust scale after each block).
  * The item bank is bundled in the app, so `items`, `practice` and `items_version` of the start response
  * are null until an item set has been saved from the old admin page; the app ignores them. The sheet headers changed with this version
  * (trials: block added, trust removed; sessions: trace replaced by trace_first, item_swap added, panel_seen replaced by panel_part; new sheet "blocks"):
  * sheets written by an earlier version are refused (see sheet_); setupSheets renames them and creates new ones.
+ * api 10 removed the study-purpose question and the locked-source columns, and added answer_ms and decide_ms.
  * api 9 changed the questionnaire columns (open_why and skip_why replace decide_sources; lookup and panel_part removed) and added the
  * readable sheets "overview", "answers" and "codebook", which the script writes from the data sheets.
  *
@@ -32,15 +33,15 @@ const SPREADSHEET_ID = '';   // leave '' when the script is bound to the sheet
 
 // One row per non-practice trial. Order = the key order of the row built in the app (src/core/trial.ts, src/core/columns.ts).
 const TRIAL_COLS = ['session_id','list','block','trial_index','item','group','trace','supported','key','decision','correct','opened_any','verification_success',
-  'familiarity','rating_ms','step_b_ms','first_choice_ms','trial_ms','decision_changes','n_chip_locked_clicks',
-  'panel_expansions','panel_expanded_ms','panel_expanded_a_ms','panel_expanded_b_ms','panel_before_rating','panel_after_rating',
+  'familiarity','rating_ms','step_b_ms','first_choice_ms','trial_ms','decision_changes','answer_ms','decide_ms',
+  'panel_expansions','panel_expanded_ms',
   'n_link_clicks','n_link_menu','n_links_distinct','link_order','link_away_ms','away_ms','n_away','restarts'];
 // One row per block (src/core/columns.ts). trust_1..trust_8 are the items of the trust scale, 1 = disagree strongly, 5 = agree strongly, stored as answered.
 const BLOCK_COLS = ['session_id','list','block','trace','trust_1','trust_2','trust_3','trust_4','trust_5','trust_6','trust_7','trust_8','scale_ms'];
 // questionnaire answers (the object "questionnaire" of the record); attention_q is a number 1..5, the others are text
-const Q_COLS = ['study_about','open_why','skip_why','trace_use','comment','habit_check','ai_use','attention_q','age','education','english'];
+const Q_COLS = ['open_why','skip_why','trace_use','comment','habit_check','ai_use','attention_q','age','education','english'];
 // totals per participant, computed in the browser from the trial rows
-const SUM_COLS = ['n_correct','n_accept','n_trials_source_opened','n_trials_link_clicked','n_link_clicks','n_link_menu','n_chip_locked_clicks',
+const SUM_COLS = ['n_correct','n_accept','n_trials_source_opened','n_trials_link_clicked','n_link_clicks','n_link_menu',
   'n_panel_expansions','panel_expanded_ms','n_restarts','link_away_ms','away_ms','n_unsupported_rejected','n_verification_success',
   'attention_check','attention_check_ok','attention_q_ok','trials_ms','duration_ms','n_events'];
 // fields of "meta" that are stored between the final flag and the totals
@@ -51,7 +52,7 @@ const EVENT_COLS = ['session_id','seq','t','wall','trial','item','type','visible
 // Columns that hold text. They are formatted as plain text before writing, so that the sheet stores "18-24", "1/2",
 // a time stamp or a comment starting with "=" exactly as received and does not turn it into a date, a number or a formula.
 const TEXT_COLS = ['received_at','session_id','final','study_version','items_version','topic_knowledge_mode','q_open_order','src','started_at','window','user_agent',
-  'study_about','open_why','skip_why','trace_use','comment','habit_check','ai_use','age','education','english','raw_json',
+  'open_why','skip_why','trace_use','comment','habit_check','ai_use','age','education','english','raw_json',
   'item','key','decision','link_order','wall','type','payload_json'];
 const MAX_POST = 300000;     // characters; a complete record with all events is usually 60,000 to 150,000; the page trims event types of lower priority above 270,000
 const ITEM_COLS = ['saved_at','version','note','n_chunks'];
@@ -61,7 +62,7 @@ function doGet(e) {
   try {
     var action = (e && e.parameter && e.parameter.action) || '';
     if (action === 'start') return out_(start_());
-    return out_({ ok: true, service: 'study endpoint', api: 9 });
+    return out_({ ok: true, service: 'study endpoint', api: 10 });
   } catch (err) { return out_({ ok: false, error: String(err) }); }
 }
 
@@ -83,15 +84,15 @@ function doPost(e) {
 
 // ---------------------------------------------------------------- participants
 function start_() {   // the list rotation (n % 16) is the only part the app uses
-  if (!isOpen_()) return { ok: true, open: false, api: 9 };
+  if (!isOpen_()) return { ok: true, open: false, api: 10 };
   var bad = headerProblem_();   // sheets of an older script version would refuse every final record; the study stays closed instead of losing sessions
-  if (bad) return { ok: true, open: false, api: 9, error: bad };
+  if (bad) return { ok: true, open: false, api: 10, error: bad };
   var p = props_(), n = 0, lock = LockService.getScriptLock();
   lock.waitLock(15000);
   try { n = parseInt(p.getProperty('N_STARTED') || '0', 10); p.setProperty('N_STARTED', String(n + 1)); }
   finally { lock.releaseLock(); }
   var cur = currentItems_();
-  return { ok: true, open: true, api: 9, list: n % 16, items: cur ? cur.items : null, practice: cur ? cur.practice : null, items_version: cur ? cur.version : null };
+  return { ok: true, open: true, api: 10, list: n % 16, items: cur ? cur.items : null, practice: cur ? cur.practice : null, items_version: cur ? cur.version : null };
 }
 
 /** Name of the first existing sheet whose header differs from this script version, else ''. */
@@ -111,7 +112,7 @@ function submit_(data) {
   try {
     var m = data.meta || {}, q = data.questionnaire || {}, ss = ss_();
     if (!m.session_id) return { ok: false, error: 'no session id' };
-    if (m.study_version !== 'selftest' && String(m.study_version || '').indexOf('v4') !== 0) return { ok: false, error: 'study version' };   // records of the earlier between-participants versions are refused
+    if (m.study_version !== 'selftest' && String(m.study_version || '').indexOf('v5') !== 0) return { ok: false, error: 'study version' };   // records of the earlier between-participants versions are refused
     if (data.blocks !== undefined && !Array.isArray(data.blocks)) return { ok: false, error: 'blocks' };
     var sessions = sheet_(ss, 'sessions', SESSION_COLS), part = sheet_(ss, 'trials_partial', TRIAL_COLS);
     var isFinal = m.final === true;
@@ -352,7 +353,7 @@ function resetStudyLogs() {
 // in the spreadsheet, or Run > refreshViews. A submission does not rebuild them, so that it never waits for them.
 // The analysis reads the data sheets "sessions", "trials", "blocks" and "events", never these three.
 const HEAD_BG = '#1f2937', HEAD_FG = '#ffffff';
-const WIDE_COLS = ['study_about','open_why','skip_why','trace_use','comment'];
+const WIDE_COLS = ['open_why','skip_why','trace_use','comment'];
 
 /** Header row in bold on a dark fill, header and first column frozen, column widths by content. */
 function style_(sh, cols) {
@@ -423,10 +424,10 @@ function refreshViews() {
     ['Note', 'Descriptive only. The tests of H1a to H3 are run from the data sheets (analysis.R).', '']], [380, 220, 220]);
 
   var cols = ['session_id', 'received_at', 'src', 'trace_first', 'answers_with_source_opened', 'n_link_clicks', 'n_panel_expansions', 'n_correct', 'n_unsupported_rejected', 'attention_ok']
-    .concat(['open_why', 'skip_why', 'trace_use', 'study_about', 'comment']);
+    .concat(['open_why', 'skip_why', 'trace_use',  'comment']);
   view_(ss, 'answers', cols, done.map(function (s) {
     return [s.session_id, s.received_at, s.src, s.trace_first, s.n_trials_source_opened, s.n_link_clicks, s.n_panel_expansions, s.n_correct, s.n_unsupported_rejected,
-      Number(s.attention_check_ok) === 1 && Number(s.attention_q_ok) === 1 ? 'yes' : 'no', s.open_why, s.skip_why, s.trace_use, s.study_about, s.comment]; }),
+      Number(s.attention_check_ok) === 1 && Number(s.attention_q_ok) === 1 ? 'yes' : 'no', s.open_why, s.skip_why, s.trace_use, s.comment]; }),
     [130, 170, 70, 80, 120, 90, 110, 80, 130, 90, 320, 320, 320, 260, 220]);
 
   if (!ss.getSheetByName('codebook')) view_(ss, 'codebook', ['sheet', 'column', 'meaning'], CODEBOOK, [120, 220, 640]);
@@ -473,12 +474,13 @@ const CODEBOOK = [
   ['trials', 'verification_success', '1 = contradicted answer rejected AND at least one source opened. Stricter than verification accuracy in H1b.'],
   ['trials', 'familiarity', 'Rating of topic familiarity, 1 = not at all, 5 = very familiar. Covariate.'],
   ['trials', 'rating_ms', 'Time from the question appearing to the familiarity rating being submitted.'],
-  ['trials', 'step_b_ms', 'Time from the sources unlocking to the confirmed decision.'],
+  ['trials', 'step_b_ms', 'Time from the question being sent to the chatbot to the confirmed decision.'],
+  ['trials', 'answer_ms', 'Time from the question being sent to the answer being completely on screen (fixed wait plus animation; same speed in both conditions).'],
+  ['trials', 'decide_ms', 'Time from the answer being completely on screen to the confirmed decision.'],
   ['trials', 'first_choice_ms, trial_ms', 'Time to the first click on accept or reject; total time on the answer.'],
-  ['trials', 'decision_changes, n_chip_locked_clicks', 'Switches between accept and reject; clicks on a source while it was still locked.'],
+  ['trials', 'decision_changes', 'Switches between accept and reject.'],
   ['trials', 'panel_expansions', 'How often the Reasoning panel was opened.'],
-  ['trials', 'panel_expanded_ms (a_ms, b_ms)', 'Time the panel was open with the page visible; a = before the sources unlocked, b = after.'],
-  ['trials', 'panel_before_rating, panel_after_rating', '1 = the panel was open or opened before / after the familiarity rating.'],
+  ['trials', 'panel_expanded_ms', 'Time the panel was open with the page visible and in focus.'],
   ['trials', 'n_link_clicks, n_links_distinct, link_order', 'Source clicks; different sources opened; order of clicks, e.g. 2>1.'],
   ['trials', 'n_link_menu', 'Right clicks on a source link (a tab may have been opened from the menu).'],
   ['trials', 'link_away_ms', 'Time the study page was in the background after a source click. Upper bound of reading time, not reading time.'],
@@ -493,7 +495,6 @@ const CODEBOOK = [
   ['sessions', 'n_... and ..._ms totals', 'Sums over the eight rows in trials.'],
   ['sessions', 'attention_check, attention_check_ok', 'Answer to the check after block 1 (1 to 5) and whether it passed.'],
   ['sessions', 'attention_q, attention_q_ok', 'Answer to the check in the closing questionnaire and whether it passed.'],
-  ['sessions', 'study_about', 'Open answer, asked first: what the study was about (awareness of the purpose).'],
   ['sessions', 'open_why', 'Open answer: what made the participant open a source.'],
   ['sessions', 'skip_why', 'Open answer: what was behind deciding without opening a source.'],
   ['sessions', 'trace_use', 'Open answer: what the participant did with the Reasoning panel, and why.'],
@@ -503,4 +504,4 @@ const CODEBOOK = [
   ['sessions', 'age, education, english, comment', 'Age group, highest education, self-rated reading of English, free comment.'],
   ['sessions', 'raw_json', 'The record as received, without events (backup).'],
   ['events', '(one row per logged action)', 'seq = order, t = milliseconds since the page loaded, wall = clock time (UTC), visible = page was visible.'],
-  ['events', 'type, payload_json', 'Examples: source_link_click (which source), panel_expand, panel_collapse, decision_select, away_start, away_end, trial_end (time each region was on screen).']];
+  ['events', 'type, payload_json', 'Examples: source_link_click (which source), panel_expand, panel_collapse, sources_open, sources_close, decision_select, away_start, away_end, trial_end (time each region was on screen).']];

@@ -18,11 +18,11 @@ React 19, TypeScript, Vite, Tailwind v4 and shadcn/ui. The study logic lives in 
 
 ## Data endpoint
 
-`../apps-script.gs` (api 9) is deployed as a Google Apps Script web app bound to the sheet. Api 9 uses strict headers: `setupSheets` renames sheets written by an older version, and the web app needs a new deployment version after each change to the script.
+`../apps-script.gs` (api 10) is deployed as a Google Apps Script web app bound to the sheet. Api 10 uses strict headers: `setupSheets` renames sheets written by an older version, and the web app needs a new deployment version after each change to the script.
 
 ## Design
 
-`PRODUCT.md` and `DESIGN.md` state the product register, tokens, layout and motion rules. The interface follows the familiar answer-page pattern (narrow column, question as heading, numbered source chips, prose answer) without any vendor mark, colour or typeface.
+`PRODUCT.md` and `DESIGN.md` state the product register, tokens, layout and motion rules. The interface follows the familiar answer-page pattern (narrow column, question as heading, numbered source list under the answer, prose answer) without any vendor mark, colour or typeface.
 
 ## Items
 

@@ -1,3 +1,4 @@
+@import "@fontsource-variable/source-serif-4";
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
@@ -38,8 +39,8 @@
 /* Neutral white interface: ink on white, grey surfaces, one indigo accent for links, focus and citations. */
 :root {
     color-scheme: light;
-    --background: #ffffff;
-    --foreground: #1a1b1e;
+    --background: #fcfcfb;
+    --foreground: #14272e;
     --card: #ffffff;
     --card-foreground: #1a1b1e;
     --popover: #ffffff;
@@ -104,3 +105,14 @@
     *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
   }
 }
+
+/* "Searching" / "Reasoning" before an answer appears */
+.status-shimmer { background: linear-gradient(90deg, var(--muted-foreground) 0 35%, var(--foreground) 50%, var(--muted-foreground) 65% 100%); background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: status-shimmer 1.2s linear infinite; }
+@keyframes status-shimmer { from { background-position: 100% 0; } to { background-position: -50% 0; } }
+@media (prefers-reduced-motion: reduce) { .status-shimmer { animation: none; color: var(--muted-foreground); } }
+
+.panel-fade { animation: panel-fade .35s ease-out both; }
+@keyframes panel-fade { from { opacity: 0 } to { opacity: 1 } }
+@media (prefers-reduced-motion: reduce) { .panel-fade { animation: none } }
+
+.answer-text { font-family: "Source Serif 4 Variable", Georgia, serif; }

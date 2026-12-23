@@ -8,18 +8,16 @@ describe("tracking", () => {
   /** Events of the running study; pagehide persists them, then they are read from storage. */
   function events(type: string) { h.env.win.emit("pagehide", { persisted: false }); return evOf(h.env, type); }
 
-  test("locked chip clicks in step A are counted and never open anything; link clicks need step B", async () => {
+  test("no source link before the question is sent; the finished answer is logged once", async () => {
     const s = await toTrial1(h, "?list=1");
-    s.sourceLink(1, click(), "click");
+    s.sourceLink(1, click(), "click"); s.answerShown();
     assert.equal(events("source_link_click").length, 0, "no link in step A");
-    s.lockedChipClick(1); s.lockedChipClick(3); s.lockedChipClick(3); s.lockedChipClick(0); s.lockedChipClick(4);
     s.rate("familiarity", 3); s.unlockSources();
-    s.lockedChipClick(2);                                    // step B: chips are links now, not locked
+    h.env.clock.advance(2000); s.answerShown(); h.env.clock.advance(700); s.answerShown();
     s.choose("accept"); s.confirm();
     const row = progressOf(h.env).trialRows[0];
-    assert.equal(row.n_chip_locked_clicks, 3); assert.equal(row.opened_any, 0); assert.equal(row.n_link_clicks, 0);
-    assert.deepEqual(evOf(h.env, "chip_locked_click").map((e) => e.payload.n), [1, 3, 3]);
-    assert.ok(evOf(h.env, "chip_locked_click").every((e) => e.trial === 1 && e.item));
+    assert.equal(row.answer_ms, 2000); assert.equal(row.decide_ms, 700); assert.equal(row.step_b_ms, 2700);
+    assert.equal(row.opened_any, 0); assert.equal(evOf(h.env, "answer_shown").filter((e) => e.trial === 1).length, 1);
   });
 
   test("link clicks: click, modified click, middle click, context menu; counted like the reader link of app.js", async () => {
@@ -73,19 +71,7 @@ describe("tracking", () => {
     assert.equal(last.payload.view_ms.question, 200);
   });
 
-  test("panel flags: a rating changed after the panel was opened counts as rated with the panel; an open panel is closed in the record on pagehide", async () => {
-    const s = await toTrial1(h, "?list=1");
-    const { env } = h;
-    s.rate("familiarity", 3);
-    env.clock.advance(400); s.panelToggle(true);
-    env.clock.advance(600); s.rate("familiarity", 5);         // the rating was complete when the panel opened, then it changed
-    env.clock.advance(1000); env.win.emit("pagehide", { persisted: false });
-    const col = evOf(env, "panel_collapse"); assert.equal(col.length, 1); assert.equal(col[0].payload.via, "unload"); assert.equal(col[0].payload.ms_a, 1600);
-    assert.ok(evOf(env, "rating_change").length >= 2);
-    s.panelToggle(false); s.unlockSources(); s.choose("accept"); s.confirm();
-    const row = progressOf(env).trialRows[0];
-    assert.equal(row.panel_before_rating, 1); assert.equal(row.panel_after_rating, 1);
-  });
+
 
   test("right click on a source: counted as a menu use and the next absence is attributed to that source", async () => {
     const s = await toTrial1(h, "?list=1");
@@ -133,48 +119,19 @@ describe("tracking", () => {
     assert.equal(progressOf(env).trialRows[0].away_ms, 0);
   });
 
-  test("panel: expansions, expanded ms per step counted only while visible and focused, before/after rating flags", async () => {
+  test("panel: expansions and time open while visible and focused; an open panel is closed in the record on pagehide", async () => {
     const s = await toTrial1(h, "?list=1");
     const { env } = h;
-    assert.equal(s.getSnapshot().trace, true);
-    // expansion 1 in step A before the ratings, 1000 ms visible + 4000 ms blurred (not counted)
-    env.clock.advance(500); s.panelToggle(true); s.panelToggle(true);                 // second call: no second expansion
-    assert.equal(s.getSnapshot().trial!.panelOpen, true);
+    s.panelToggle(true); assert.equal(s.getSnapshot().trial!.panelOpen, false, "no panel on the familiarity page");
+    s.rate("familiarity", 3); s.unlockSources();
+    s.panelToggle(true); s.panelToggle(true);
     env.clock.advance(1000); env.blur(); env.clock.advance(4000); env.focus(); s.panelToggle(false); s.panelToggle(false);
-    // expansion 2 in step A after both ratings are set, left open over the unlock into step B
-    s.rate("familiarity", 3);
-    env.clock.advance(100); s.panelToggle(true);
-    env.clock.advance(700); s.unlockSources();
-    env.clock.advance(300); env.hide(); env.clock.advance(9000); env.show(); env.clock.advance(200);
-    s.panelToggle(false);
-    // expansion 3 in step B, left open at confirm
-    s.panelToggle(true); env.clock.advance(50); s.choose("accept"); env.clock.advance(50); s.confirm();
+    s.panelToggle(true); env.clock.advance(300); env.hide(); env.clock.advance(9000); env.show(); env.clock.advance(200);
+    env.win.emit("pagehide", { persisted: false });
+    s.panelToggle(false); s.choose("accept"); s.confirm();
     const row = progressOf(env).trialRows[0];
-    assert.equal(row.panel_expansions, 3);
-    assert.equal(row.panel_expanded_a_ms, 1000 + 700); assert.equal(row.panel_expanded_b_ms, 300 + 200 + 100);
-    assert.equal(row.panel_expanded_ms, row.panel_expanded_a_ms + row.panel_expanded_b_ms);
-    assert.equal(row.panel_before_rating, 1); assert.equal(row.panel_after_rating, 1);
-    const ex = events("panel_expand"), co = evOf(env, "panel_collapse");
-    assert.deepEqual(ex.map((e) => [e.payload.step, e.payload.rated, e.payload.expansions]), [["A", false, 1], ["A", true, 2], ["B", true, 3]]);
-    assert.deepEqual(co.map((e) => [e.payload.step, e.payload.rated, e.payload.ms_a, e.payload.ms_b]), [["A", false, 1000, 0], ["B", true, 700, 500]]);
-  });
-
-  test("panel flags: expanded only before the ratings, expanded only after, and open while the ratings complete", async () => {
-    const s = await toTrial1(h, "?list=1");
-    const { env } = h;
-    s.panelToggle(true); env.clock.advance(100); s.panelToggle(false);
-    s.rate("familiarity", 3); s.unlockSources(); s.choose("accept"); s.confirm();
-    let row = progressOf(env).trialRows[0];
-    assert.deepEqual([row.panel_before_rating, row.panel_after_rating, row.panel_expansions], [1, 0, 1]);
-
-    s.rate("familiarity", 3); s.unlockSources(); env.clock.advance(10); s.panelToggle(true); s.choose("accept"); s.confirm();
-    row = progressOf(env).trialRows[1];
-    assert.deepEqual([row.panel_before_rating, row.panel_after_rating, row.panel_expansions], [0, 1, 1]);
-    assert.equal(s.getSnapshot().trial!.panelOpen, false, "a new trial starts with a collapsed panel");
-
-    s.panelToggle(true); s.rate("familiarity", 3); s.unlockSources(); s.choose("accept"); s.confirm();
-    row = progressOf(env).trialRows[2];
-    assert.deepEqual([row.panel_before_rating, row.panel_after_rating, row.panel_expansions], [1, 1, 1]);
+    assert.equal(row.panel_expansions, 2); assert.equal(row.panel_expanded_ms, 1500);
+    assert.deepEqual(evOf(env, "panel_collapse").filter((e) => e.trial === 1).slice(0, 2).map((e) => [e.payload.ms, e.payload.via]), [[1000, undefined], [500, "unload"]]);
   });
 
   test("no Reasoning panel in the no-trace condition: toggles are ignored, traceText is null", async () => {
@@ -183,7 +140,7 @@ describe("tracking", () => {
     s.panelToggle(true); assert.equal(s.getSnapshot().trial!.panelOpen, false);
     s.rate("familiarity", 3); s.unlockSources(); s.choose("accept"); s.confirm();
     const row = progressOf(h.env).trialRows[0];
-    assert.deepEqual([row.panel_expansions, row.panel_expanded_ms, row.panel_before_rating, row.panel_after_rating], [0, 0, 0, 0]);
+    assert.deepEqual([row.panel_expansions, row.panel_expanded_ms], [0, 0]);
   });
 
   test("trace condition shows the trace text of the shown variant (unsupported variant for the unsupported group)", async () => {

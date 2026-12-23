@@ -19,24 +19,26 @@ export async function toPractice(s: Study) {
   s.answerComprehension("b", "b"); assert.equal(s.getSnapshot().phase, "practice");
 }
 
-export interface TrialOpts { fam?: Likert; links?: number[]; choice?: "accept" | "reject"; panel?: boolean; ms?: number }
+export interface TrialOpts { fam?: Likert; links?: number[]; choice?: "accept" | "reject"; panel?: boolean; ms?: number; beforeConfirm?: () => void }
 
 /** One trial on screen: step A, step B, confirm. Time passes through env.clock. */
 export function playTrial(env: Env, s: Study, o: TrialOpts = {}) {
   const ms = o.ms ?? 1000;
   const snap = () => s.getSnapshot();
   assert.equal(snap().trial!.step, "A");
-  if (o.panel) { env.clock.advance(ms); s.panelToggle(true); env.clock.advance(ms); s.panelToggle(false); }
   env.clock.advance(ms);
   if (snap().trial!.familiarity === null) s.rate("familiarity", o.fam ?? 3);
   assert.equal(snap().trial!.canUnlock, true);
   env.clock.advance(ms);
   s.unlockSources();
   assert.equal(snap().trial!.step, "B");
+  env.clock.advance(ms); s.answerShown();
+  if (o.panel) { s.panelToggle(true); env.clock.advance(ms); s.panelToggle(false); }
   for (const n of o.links ?? []) { env.clock.advance(100); s.sourceLink(n, { type: "click", detail: 1 }, "click"); }
   env.clock.advance(ms);
   s.choose(o.choice ?? "accept");
   env.clock.advance(ms);
+  o.beforeConfirm?.();
   s.confirm();
 }
 
@@ -66,9 +68,9 @@ export function playAll(env: Env, s: Study, n = 8, o: (i: number) => TrialOpts =
 }
 
 export function answerQuestionnaire(s: Study, over: Record<string, string | number> = {}) {
-  const ans: Record<string, string | number> = { open_why: "I looked when unsure", skip_why: "I already knew it", trace_use: "to check the steps", study_about: "trust in AI answers", comment: "",
+  const ans: Record<string, string | number> = { open_why: "I looked when unsure", skip_why: "I already knew it", trace_use: "to check the steps", comment: "",
     habit_check: "sometimes", ai_use: "weekly", attention_q: 2, age: "25-34", education: "master", english: "advanced", ...over };
-  for (let p = 0; p < 4; p++) {
+  for (let p = 0; p < 3; p++) {
     for (const f of s.getSnapshot().questionnaire.fields) if (ans[f] !== undefined && ans[f] !== "") s.setAnswer(f, ans[f]);
     s.nextPage();
   }

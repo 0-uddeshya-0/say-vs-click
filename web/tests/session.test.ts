@@ -45,7 +45,7 @@ describe("session", () => {
     const body = JSON.parse(posts[0].body);
     const m = body.meta;
     assert.equal(m.final, true); assert.equal(m.n_trials_done, 8); assert.equal(m.events_dropped, 0);
-    assert.equal(m.study_version, "v4.2-2026-12-22"); assert.equal(m.items_version, "v3-2026-12-17");
+    assert.equal(m.study_version, "v5.0-2026-12-23"); assert.equal(m.items_version, "v3-2026-12-17");
     assert.equal(m.list, 5); assert.equal(m.trace_first, 1); assert.equal(m.set, 0); assert.equal(m.unsupported_group, 1); assert.equal(m.item_swap, 0);
     assert.equal(m.topic_knowledge_mode, "per_trial"); assert.equal(m.device_gate, 1); assert.equal(m.src, "prolific");
     assert.equal(m.preview, false); assert.equal(m.attention_check, 4); assert.equal(m.attention_check_ok, 1); assert.equal(m.attention_q_ok, 1);
@@ -68,9 +68,8 @@ describe("session", () => {
       assert.equal(r.opened_any, i % 2 === 0 ? 1 : 0); assert.equal(r.n_link_clicks, i % 2 === 0 ? 2 : 0); assert.equal(r.link_order, i % 2 === 0 ? "1>3" : "");
       assert.equal(r.verification_success, (!plan[i].supported && r.decision === "reject" && r.opened_any) ? 1 : 0);
       assert.equal(r.familiarity, (i % 5) + 1); assert.ok(!("trust" in r), "the per-answer trust rating is gone");
-      assert.equal(r.rating_ms, 2000 + (i === 1 ? 2000 : 0)); assert.equal(r.panel_expansions, i === 1 ? 1 : 0);
-      assert.equal(r.panel_expanded_ms, i === 1 ? 1000 : 0); assert.equal(r.panel_expanded_a_ms, i === 1 ? 1000 : 0); assert.equal(r.panel_expanded_b_ms, 0);
-      assert.equal(r.panel_before_rating, i === 1 ? 1 : 0); assert.equal(r.panel_after_rating, 0);
+      assert.equal(r.rating_ms, 2000); assert.equal(r.panel_expansions, i === 1 ? 1 : 0);
+      assert.equal(r.panel_expanded_ms, i === 1 ? 1000 : 0);
       assert.equal(r.trial_ms, r.rating_ms + r.step_b_ms); assert.equal(r.restarts, 0);
     });
     assert.equal(m.n_correct, rows.filter((r: any) => r.correct).length);
@@ -125,8 +124,7 @@ describe("session", () => {
       for (let i = 0; i < 8; i++) {
         if (study.getSnapshot().phase === "block_intro") { const sn = study.getSnapshot(); intro.push([sn.block, sn.trace]); study.startBlock(); }
         const t = study.getSnapshot().trial!;
-        seen.push(t.traceText !== null); study.panelToggle(true); opened.push(study.getSnapshot().trial!.panelOpen); study.panelToggle(false);
-        playTrial(env, study); settle(study);
+        seen.push(t.traceText !== null); playTrial(env, study, { beforeConfirm: () => { study.panelToggle(true); opened.push(study.getSnapshot().trial!.panelOpen); study.panelToggle(false); } }); settle(study);
       }
       const want = d.traceFirst ? [1, 1, 1, 1, 0, 0, 0, 0] : [0, 0, 0, 0, 1, 1, 1, 1];
       assert.deepEqual(seen.map(Number), want, "traceText, list " + list); assert.deepEqual(opened.map(Number), want, "panel toggles, list " + list);
@@ -282,7 +280,7 @@ describe("session", () => {
     study.dispose();
 
     setup();
-    env.handler = () => ({ ok: true, open: true, api: 9, list: 19 });
+    env.handler = () => ({ ok: true, open: true, api: 10, list: 19 });
     study = mk(env); await study.init(); await study.consent();
     assert.equal(JSON.parse(env.storage.getItem("svc3_session")!).list, 3);
   });

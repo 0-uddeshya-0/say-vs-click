@@ -139,7 +139,7 @@ export function createStudy(opts: StudyOptions = {}) {
   function onPagehide(e: { persisted?: boolean }) {
     if (cur && cur.panel.open) {   // an open panel is closed in the record, so that its time survives a reload
       tickAll();
-      log("panel_collapse", { step: cur.step, rated: rated(cur), expansions: cur.panel.expansions, ms_a: Math.round(cur.panel.curA), ms_b: Math.round(cur.panel.curB), via: "unload" });
+      log("panel_collapse", { expansions: cur.panel.expansions, ms: Math.round(cur.panel.cur), via: "unload" });
     }
     log("pagehide", { persisted: !!e.persisted }); if (!S.done) persist();
     if (!CONFIG.ENDPOINT_URL) return;
@@ -285,50 +285,39 @@ export function createStudy(opts: StudyOptions = {}) {
     if (cur.restarts) log("trial_restart", { n: cur.restarts });
     setPhase(practice ? "practice" : "trial");
   }
-  const rated = (c: Cur): boolean => c.step === "B" || ratingsComplete(c, CONFIG.TOPIC_KNOWLEDGE);
-  /** A panel that is open when the ratings become complete was also expanded after rating. */
-  function syncPanelFlags(c: Cur) { if (c.panel.open && rated(c)) c.panel.after = true; }
-
   function rate(field: "familiarity", v: Likert) {
     const c = cur;
     if (!c || c.step !== "A" || !isLikert(v) || field !== "familiarity" || CONFIG.TOPIC_KNOWLEDGE === "pre_task") return;
     const prev = c[field];
     if (prev === v) return;
     c[field] = v;
-    if (c.panel.expansions > 0) c.panel.before = true;   // the submitted rating may be informed by the panel
     log("rating_change", { field, value: v, prev, step: "A" });
-    syncPanelFlags(c); notify();
+    notify();
   }
   function unlockSources() {
     const c = cur;
     if (!c || c.step !== "A" || !ratingsComplete(c, CONFIG.TOPIC_KNOWLEDGE)) return;
-    panelTick(c, now(), isActive());
     c.ratingMs = now() - c.startedAt; c.unlockedAt = now(); c.step = "B";
-    syncPanelFlags(c);
     log("rating_submit", { familiarity: c.familiarity, rating_ms: c.ratingMs });
     notify();
   }
+  /** The answer has finished appearing on the screen. */
+  function answerShown() {
+    const c = cur;
+    if (!c || c.step !== "B" || c.answerAt !== null) return;
+    c.answerAt = now();
+    log("answer_shown", { ms: c.answerAt - (c.unlockedAt ?? c.answerAt) });
+  }
+  /** The list behind the "sources" button was opened or closed. */
+  function sourcesToggle(open: boolean) { if (cur && cur.step === "B") log(open ? "sources_open" : "sources_close"); }
   function panelToggle(open: boolean) {
     const c = cur;
-    if (!c || !c.t.trace || c.panel.open === !!open) return;
+    if (!c || c.step !== "B" || !c.t.trace || c.panel.open === !!open) return;
     panelTick(c, now(), isActive());
-    const r = rated(c), p = c.panel;
-    if (open) {
-      p.open = true; p.expansions++; p.curA = 0; p.curB = 0;
-      if (r) p.after = true; else p.before = true;
-      log("panel_expand", { step: c.step, rated: r, expansions: p.expansions });
-    } else {
-      p.open = false;
-      if (r) p.after = true;
-      log("panel_collapse", { step: c.step, rated: r, expansions: p.expansions, ms_a: Math.round(p.curA), ms_b: Math.round(p.curB) });
-    }
+    const p = c.panel;
+    if (open) { p.open = true; p.expansions++; p.cur = 0; log("panel_expand", { expansions: p.expansions }); }
+    else { p.open = false; log("panel_collapse", { expansions: p.expansions, ms: Math.round(p.cur) }); }
     notify();
-  }
-  function lockedChipClick(n: number) {
-    const c = cur;
-    if (!c || c.step !== "A" || !(n >= 1 && n <= 3)) return;
-    c.chipClicks++;
-    log("chip_locked_click", { n, rated: ratingsComplete(c, CONFIG.TOPIC_KNOWLEDGE) });
   }
   type LinkEvent = { type?: string; detail?: number; button?: number; ctrlKey?: boolean; metaKey?: boolean; shiftKey?: boolean; target?: unknown };
   function sourceLink(n: number, e: LinkEvent, type: "click" | "auxclick" | "contextmenu") {
@@ -490,7 +479,7 @@ export function createStudy(opts: StudyOptions = {}) {
     subscribe(fn: () => void): () => void { listeners.add(fn); return () => { listeners.delete(fn); }; },
     getSnapshot(): Snapshot { return (snap ??= build()); },
     consent, answerComprehension, startPractice, nextFromPracticeDone, setTopic, startTrials, continueSession, startBlock, setScale, submitScale,
-    rate, unlockSources, panelToggle, lockedChipClick, sourceLink, choose, confirm, answerAttention,
+    rate, unlockSources, answerShown, panelToggle, sourcesToggle, sourceLink, choose, confirm, answerAttention,
     setAnswer, nextPage, prevPage,
     observeArea(name: AreaName, el: Element | null) { exposure.observe(name, el); },
     observeRoot(el: Element | null) { exposure.setRoot(el); },

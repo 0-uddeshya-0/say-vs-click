@@ -24,7 +24,7 @@ describe("lifecycle", () => {
 
   test("submit: three attempts, failure is reported, resend works, and the record is kept until confirmed", async () => {
     const s = await toTrial1(h, "?list=1"); const env = h.env;
-    let up = false; env.handler = (url) => { if (url.includes("action=start")) return { ok: true, open: true, api: 9, list: 1 }; if (!up) return { ok: false, error: "auth" }; return { ok: true }; };
+    let up = false; env.handler = (url) => { if (url.includes("action=start")) return { ok: true, open: true, api: 10, list: 1 }; if (!up) return { ok: false, error: "auth" }; return { ok: true }; };
     s.rate("familiarity", 3); s.unlockSources(); s.choose("accept"); s.confirm();
     for (let i = 0; i < 7; i++) { playTrial(env, s); settle(s, 4); }
     answerQuestionnaire(s);
@@ -54,7 +54,7 @@ describe("lifecycle", () => {
 
   test("pagehide after the end: the complete record (<= 60000 chars) is beaconed until the server confirmed it; too long falls back to the compact record", async () => {
     const s = await toTrial1(h, "?list=1"); const env = h.env;
-    env.handler = (url) => { if (url.includes("action=start")) return { ok: true, open: true, api: 9, list: 1 }; return { ok: false }; };
+    env.handler = (url) => { if (url.includes("action=start")) return { ok: true, open: true, api: 10, list: 1 }; return { ok: false }; };
     s.rate("familiarity", 3); s.unlockSources(); s.choose("accept"); s.confirm();
     for (let i = 0; i < 7; i++) { playTrial(env, s); settle(s, 4); }
     answerQuestionnaire(s); await tick(); await tick();

@@ -3,7 +3,7 @@ import { mulberry32, shuffle } from "./design.ts";
 import type { AnswerValue } from "./types.ts";
 
 export const OPEN_MAX = 600;
-export const OPEN_FIELDS = ["study_about", "open_why", "skip_why", "trace_use", "comment"];
+export const OPEN_FIELDS = ["open_why", "skip_why", "trace_use", "comment"];
 export const ATTENTION_CORRECT = 4;
 /** The attention item in the questionnaire has its own target, so that it is not a repeat of the check after trial 4. */
 export const ATTENTION_Q_CORRECT = 2;
@@ -29,10 +29,8 @@ export function drawOpenOrder(seed: number): string[] {
   return shuffle(WHY_FIELDS.slice(), mulberry32((seed + 0x9e3779b9) | 0));
 }
 
-/** study_about is asked first and alone, so that the questions about sources and the panel cannot prime the answer. */
 export function pagesFor(order: string[]): string[][] {
   return [
-    ["study_about"],
     order.concat(["trace_use"]),
     ["habit_check", "ai_use", "attention_q"],
     ["age", "education", "english", "comment"],

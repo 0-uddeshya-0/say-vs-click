@@ -72,7 +72,7 @@ export class Env {
   beacons: { url: string; body: string }[] = [];
   downloads: any[] = [];
   /** (url, init) => JSON body; throw to simulate a network error. */
-  handler: (url: string, init: any) => any = (url) => (url.indexOf("action=start") >= 0 ? { ok: true, open: true, api: 9, list: 3 } : { ok: true });
+  handler: (url: string, init: any) => any = (url) => (url.indexOf("action=start") >= 0 ? { ok: true, open: true, api: 10, list: 3 } : { ok: true });
   coarse = false;
   focused = true;
   private saved = new Map<string, PropertyDescriptor | undefined>();
